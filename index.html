@@ -470,6 +470,12 @@ h3{font-family:var(--display);font-weight:700;margin:.2em 0 .5em}
 .desafio.compact b{font-size:clamp(.9rem,1.15vw,1.3rem)}
 .fld.between{margin:1.2vh 0;padding:1vh 1vw;border-radius:14px;background:rgba(174,224,47,.08);border:1px dashed rgba(174,224,47,.5)}
 @media (max-width:1100px){.stgrid,.stgrid.show{grid-template-columns:1fr}}
+/* v5.1: botão «🏠 Início» sempre visível */
+.homebtn{position:fixed;left:10px;bottom:10px;z-index:22;opacity:.85;background:rgba(10,10,35,.75);backdrop-filter:blur(8px);border:1px solid var(--stroke);font-weight:700}
+.homebtn:hover,.homebtn:focus-visible{opacity:1}
+.hostscr~.homebtn{opacity:.6}
+.homecol{display:flex;flex-direction:column;gap:10px;align-items:stretch;max-width:360px;margin:14px auto 0}
+.pwrap{padding-bottom:64px}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 
 .cpi{width:1.25em;height:1.25em;vertical-align:-.28em;display:inline-block;object-fit:contain}
@@ -1160,16 +1166,47 @@ function homeRender() {
 ACT.mode = m => { MODE = m; store.set('pi_mode', m); AU.sfx.bells(); render(); scrollTo(0, 0); };
 ACT.soundtest = () => { AU.init(); const stop = AU.ring(); setTimeout(stop, 2600); toast('🔊 Ouves o telefone? Ótimo. Põe o volume no máximo.'); };
 ACT.mute = () => { AU.setMuted(!AU.isMuted()); $$('[data-act="mute"]').forEach(b => { b.textContent = AU.isMuted() ? '🔇' : '🔊'; }); };
-ACT.gear = () => {
-  overlay(`<div class="panel center" style="max-width:540px"><h2 class="h2">⚙️ Opções</h2>
-    <p class="muted">Usa só se for preciso.</p>
+/* v5.1: botão «🏠 Início» visível em todos os ecrãs */
+const homeBtn = '<button class="btn ghost sm homebtn" data-act="home" title="Voltar ao início">🏠 Início</button>';
+const busyCall = () => MODE === 'player' && typeof RINGSTOP !== 'undefined' && (RINGSTOP || CALLAUDIO);
+ACT.home = () => {
+  if (busyCall()) { toast('📞 Primeiro despacha o cliente. Depois podes fugir.'); return; }
+  AU.sfx.click();
+  overlay(`<div class="panel center homebox" style="max-width:560px">
+    <div class="tutemo">🏠</div>
+    <h2 class="h2">Voltar ao início?</h2>
+    <p class="lead">Calma, nada se perde. O jogo fica guardado e continuas onde estavas.</p>
+    <div class="col homecol">
+      <button class="btn gold big" data-act="gohome" data-key="space">🏠 Ir para o ecrã inicial</button>
+      <button class="btn green" data-act="closeov">▶ Afinal, continuar</button>
+      <button class="btn ghost sm" data-act="restart">🔄 Recomeçar do zero</button>
+    </div></div>`);
+};
+ACT.gear = () => ACT.home();
+ACT.restart = () => overlay(`<div class="panel center homebox" style="max-width:560px">
+    <div class="tutemo">🔄</div>
+    <h2 class="h2">Recomeçar do zero?</h2>
+    <p class="lead">Apaga tudo o que foi feito neste aparelho: código, missões, imagens e vídeo. Não há volta. Nem com o Copilot.</p>
     <div class="row center-row">
-      <button class="btn ghost" data-act="switchmode">🔁 Mudar de modo</button>
-      <button class="btn danger" data-act="wipe">🗑️ Apagar tudo neste computador</button>
-      <button class="btn green" data-act="closeov">✔ Fechar</button></div></div>`);
+      <button class="btn danger" data-act="wipeyes">🗑️ Sim, apagar tudo</button>
+      <button class="btn green" data-act="home">◀ Não, voltar</button>
+    </div></div>`);
+function leaveScreens() {
+  closeOverlay();
+  if (typeof PTIMER !== 'undefined') { clearInterval(PTIMER); PTIMER = null; }
+  if (typeof rcStop === 'function') rcStop();
+  if (typeof MUS !== 'undefined' && MUS) { MUS.stop(); MUS = null; }
+  if (typeof HTIMER !== 'undefined') { clearInterval(HTIMER); HTIMER = null; }
+  $('.ptimer')?.remove(); $('.stamp')?.remove();
+}
+ACT.gohome = () => { leaveScreens(); MODE = null; store.del('pi_mode'); history.replaceState(null, '', location.pathname + location.search); render(); scrollTo(0, 0); };
+ACT.wipeyes = () => {
+  leaveScreens();
+  ['pi_mode', 'pi_host', 'pi_player', 'pi_img'].forEach(store.del); for (let i = 0; i < 6; i++) store.del('pi_card_' + i);
+  location.href = location.pathname + location.search;
 };
 ACT.closeov = () => closeOverlay();
-ACT.switchmode = () => { closeOverlay(); MODE = null; store.del('pi_mode'); history.replaceState(null, '', location.pathname + location.search); render(); };
+ACT.switchmode = () => ACT.gohome();
 ACT.wipe = () => {
   if (!confirm('Apagar todo o progresso deste computador?')) return;
   ['pi_mode', 'pi_host', 'pi_player', 'pi_img'].forEach(store.del); for (let i = 0; i < 6; i++) store.del('pi_card_' + i);
@@ -1190,7 +1227,7 @@ const HW = { rot: 0 };
 let SPINNING = false, HTIMER = null, ST = { phase: 'ready' }, GSEL = null, MUS = null;
 const SPIN_QUIPS = ['4 rodas. 4 surpresas. Zero devoluções.', 'Agora o superpoder. E o defeito. Há sempre um defeito.', 'Agora o formato. E o relógio.', 'Por fim, o estilo. Com banda sonora.'];
 
-const HSTEPS = [['setup', '⚙️ Preparar'], ['title', '🎄 Início'], ['intro', '📩 Regras'], ['spin', '🎰 Rodas'], ['mural', '🧩 Mural'], ['prep', '⏱️ Missões'], ['stage', '🎤 Palco'], ['gallery', '🖼️ Galeria'], ['results', '🏆 Vencedores']];
+const HSTEPS = [['setup', '⚙️ Preparar'], ['title', '🎄 Abertura'], ['intro', '📩 Regras'], ['spin', '🎰 Rodas'], ['mural', '🧩 Mural'], ['prep', '⏱️ Missões'], ['stage', '🎤 Palco'], ['gallery', '🖼️ Galeria'], ['results', '🏆 Vencedores']];
 function hostGo(s) { if (MUS) { MUS.stop(); MUS = null; } clearInterval(HTIMER); HTIMER = null; closeOverlay(); $('.ptimer')?.remove(); $('.stamp')?.remove(); if (s === 'stage') ST = { phase: 'ready' }; H.screen = s; saveH(); hostRender(); scrollTo(0, 0); }
 ACT.hgo = s => hostGo(s);
 ACT.fs = () => toggleFS();
@@ -1198,7 +1235,7 @@ ACT.fs = () => toggleFS();
 function hostChrome(inner, opts = {}) {
   const nav = `<nav class="hnav">${HSTEPS.map(([k, t]) => `<button data-act="hgo" data-arg="${k}" class="${H.screen === k ? 'on' : ''}">${t}</button>`).join('')}</nav>`;
   const pad = opts.pad ? `<div class="pad">${PAD.map((p, i) => `<button data-act="pad" data-arg="${i}" id="pad${i}"><kbd>${i + 1}</kbd>${p.e} ${p.t}</button>`).join('')}</div>` : '';
-  return `<div class="hostscr">${inner}</div>` + pad + nav + `<button class="btn ghost sm fsbtn" data-act="fs" title="Ecrã inteiro (F)">⛶</button><button class="btn ghost sm gear" data-act="gear" title="Opções">⚙️</button>`;
+  return `<div class="hostscr">${inner}</div>` + pad + nav + `<button class="btn ghost sm fsbtn" data-act="fs" title="Ecrã inteiro (F)">⛶</button>${homeBtn}`;
 }
 ACT.pad = i => { const p = PAD[+i]; AU.sfx[p.fx](); const b = $('#pad' + i); if (b) { b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 300); } };
 
@@ -1629,7 +1666,7 @@ let PIMG = store.get('pi_img');
 const saveP = () => store.set('pi_player', P);
 let PTIMER = null, RINGSTOP = null, CALLAUDIO = null, BRIEF_BLOB = null, BRIEF_URL = null, CARD_BLOB = null, CARD_URL = null, TITLEBLINK = null, LUCKSPIN = false;
 const PW = { rot: 0 };
-const gearBtn = '<button class="btn ghost sm gear" data-act="gear" title="Opções">⚙️</button>';
+const gearBtn = homeBtn;
 
 function callData() {
   const c = CALLS[P.call]; if (!c) return null;
@@ -2297,7 +2334,7 @@ const SCN = {
     x.fillStyle = '#ffffff'; const lv = fitText(x, `🏅 ${D.lvl} · ${D.xp} XP · 🏆 ${D.ach}`, 800, 38, 24, 800, 1); x.textAlign = 'center'; x.fillText(lv.lines[0], 540, Y + 736);
     let yy = Y + 880;
     if (D.score) { const p = backE(seg(t, 1, 0.5)); x.save(); x.globalAlpha = clamp01(p); x.translate(540, yy); x.scale(p, p); x.fillStyle = '#FFD86B'; x.font = `900 70px ${FONT}`; x.textAlign = 'center'; x.fillText(`👏 ${D.score} no aplausómetro`, 0, 0); x.restore(); yy += 120; }
-    x.globalAlpha = eo(seg(t, 1.5, 0.5)); x.fillStyle = '#C5B8FF'; x.font = `italic 700 44px ${FONT}`; x.textAlign = 'center'; x.fillText('E tu, o que vendias com o Copilot?', 540, yy);
+    x.globalAlpha = eo(seg(t, 1.5, 0.5)); x.fillStyle = '#C5B8FF'; x.font = `italic 700 44px ${FONT}`; x.textAlign = 'center'; const q = fitText(x, 'E tu, que conteúdo criarias com o Copilot?', 'italic 700', 44, 30, 960, 1); x.fillText(q.lines[0], 540, yy);
     x.globalAlpha = eo(seg(t, 1.9, 0.5)); x.fillStyle = '#aab2d5'; x.font = `600 28px ${FONT}`; x.fillText('Produto fictício. Texto e imagem criados com IA.', 540, Y + 1180); x.fillText(RECAP.footer, 540, Y + 1225);
     x.textAlign = 'left'; x.globalAlpha = 1; void f;
   }
