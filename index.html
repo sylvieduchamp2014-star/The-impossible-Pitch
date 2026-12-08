@@ -534,6 +534,61 @@ h3{font-family:var(--display);font-weight:700;margin:.2em 0 .5em}
 .vstar small{color:var(--soft);font-weight:700}
 .aglist .agb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:1100px){.hvote,.stgrid.pitch{grid-template-columns:1fr}}
+/* v5.4: barra da anfitriã sempre visível + 🧭 Mapa */
+.hnav{opacity:.82;align-items:center;max-width:calc(100vw - 250px);flex-wrap:wrap;justify-content:center}
+.hnav button{font-size:.85rem}
+.hnav button.past{opacity:.6}
+.hnav .hn-arr{font-size:1rem;padding:.4em .8em;background:rgba(255,255,255,.1)}
+.hnav .hn-map{background:rgba(149,67,255,.38);margin-left:4px}
+.hnav button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+@media (max-width:1500px){.hnav .t{display:none}.hnav button{font-size:1rem;padding:.4em .55em}}
+.hmap{max-width:1000px;margin:0 auto;text-align:left;max-height:86vh;overflow:auto}
+.mlist{list-style:none;padding:0;margin:12px 0;display:grid;gap:6px}
+.mlist li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 8px;border-radius:12px}
+.mlist li.on{background:rgba(149,67,255,.16)}
+.mlist li>.btn{min-width:170px;text-align:left}
+.msub{display:flex;flex-wrap:wrap;gap:6px}
+.mchip{background:rgba(255,255,255,.07);border:1px solid var(--stroke);color:#fff;border-radius:999px;padding:.3em .75em;font-weight:650;cursor:pointer;font-size:.9rem;font-family:inherit}
+.mchip:hover,.mchip:focus-visible{border-color:var(--purple)}
+.mchip.on{background:var(--cp2);border-color:transparent}
+.mchip.ok{border-color:rgba(174,224,47,.6)}
+/* v6: missões guiadas no ecrã grande + relógio do jogo */
+.guide{display:grid;grid-template-columns:1.45fr 1fr;gap:1.6vw;max-width:1800px;margin:0 auto;align-items:start}
+.gmain{padding:2.4vh 2vw}
+.gmain .title.lg{margin:.1em 0}
+.ghead{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800}
+.gnum{font-size:clamp(1rem,1.5vw,1.6rem);background:var(--cp2);padding:.25em .8em;border-radius:999px}
+.gmin{font-size:clamp(.95rem,1.3vw,1.4rem);opacity:.85}
+.gtitle{display:flex;align-items:center;gap:1vw;margin-top:1.2vh}
+.gicon{font-size:clamp(2.6rem,5vw,5.5rem);line-height:1}
+.glost{margin-top:2vh;padding:1.2vh 1vw;border-radius:14px;background:rgba(255,216,107,.12);border:1px solid rgba(255,216,107,.45);font-size:clamp(1rem,1.4vw,1.5rem)}
+.gcap{margin-top:1.4vh;font-size:clamp(.9rem,1.15vw,1.2rem);opacity:.85}
+.gclockbox{padding:2vh 1vw}
+.gclock{width:min(30vh,20vw);height:min(30vh,20vw)}
+.gclock b{font-size:min(7.5vh,5vw)}
+.bigclock.soon .prg{stroke:var(--gold)}
+.bigclock.soon b{color:var(--gold)}
+.gsub{font-weight:700;opacity:.8;margin-top:.6vh}
+.gtot{font-size:clamp(1rem,1.4vw,1.5rem);margin-top:.8vh}
+.gtot b{font-variant-numeric:tabular-nums}
+.gctl{margin-top:1vh}
+.gdone{font-size:min(16vh,10vw);line-height:1.1}
+.gladder{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.grung{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;text-align:left;padding:.55em .7em;border-radius:12px;background:var(--glass);border:1px solid var(--stroke);color:#fff;font:inherit;font-size:clamp(.8rem,.95vw,1rem);cursor:pointer}
+.grung span{font-size:1.4em}
+.grung em{font-style:normal;opacity:.7;font-size:.9em}
+.grung.now{border-color:transparent;box-shadow:0 0 0 2px #9543FF,0 0 20px rgba(149,67,255,.5);background:rgba(149,67,255,.2)}
+.grung.past{opacity:.45}
+.grung:hover,.grung:focus-visible{border-color:var(--purple)}
+.guide .side .calls{margin-top:0}
+.hclock{position:fixed;top:10px;right:12px;z-index:21;font-weight:700;font-size:.9rem;background:rgba(10,10,35,.65);border:1px solid var(--stroke);border-radius:999px;padding:.3em .85em;opacity:.85;backdrop-filter:blur(8px);font-variant-numeric:tabular-nums}
+.plan{list-style:none;padding:0;margin:.4em 0;display:grid;gap:4px}
+.plan li{display:flex;justify-content:space-between;padding:.35em .7em;border-radius:10px;background:var(--glass)}
+.ptile{aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:12px;background:rgba(255,255,255,.05);padding:8px}
+.ptile .em{font-size:clamp(2.6rem,5vw,4.6rem);line-height:1}
+.ptile b{font-size:clamp(.9rem,1.15vw,1.2rem)}
+.ptile small{opacity:.8}
+@media (max-width:1100px){.guide{grid-template-columns:1fr}.gladder{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 
 .cpi{width:1.25em;height:1.25em;vertical-align:-.28em;display:inline-block;object-fit:contain}
@@ -663,7 +718,7 @@ const ROOM_INTRO = [
   { e: '☕', t: 'Bom dia, criadores!', x: 'Hoje há uma marca nova que quer trabalhar convosco. E cada um tem um estagiário: o Copilot.' },
   { e: '📩', t: 'O cliente quer uma campanha de Natal.', x: 'O produto não existe.', a: 'Vão vendê-lo na mesma.' },
   { e: '🎡', t: 'A Roda da Fortuna decide tudo.', x: 'A prenda, o superpoder (com defeito), o formato e o estilo. Para quem? Isso descobrem vocês, com o Copilot. No fim: o vosso código da sorte.', a: 'Não há trocas nem devoluções.' },
-  { e: '🤖', t: '16 minutos. 8 missões. 1 Copilot.', x: 'As missões estão no vosso portátil. O jogo explica tudo, passo a passo.' },
+  { e: '🤖', t: '25 minutos. 8 missões. 1 Copilot.', x: 'As missões estão no vosso portátil. Aqui no ecrã grande: a missão de cada momento e o relógio.' },
   { e: '📞', t: 'E o cliente vai ligar.', x: 'A meio do trabalho. Atendam! Ele vai mudar uma coisa.', a: 'Cumpram o pedido no palco: vale um ⭐ ponto extra.' },
   { e: '🎤', t: 'No fim: palco e votos.', x: 'Pitch ao vivo, em português. Começa sempre pela persona. Música, cronómetro, gongo. Depois de cada pitch, votam no chat do Teams: um número de 1 a 10.', a: 'Em vocês próprios não dá. Já tentámos.' },
   { e: '💻', t: 'Agora: abram o jogo no portátil.', x: 'Carreguem em «Vou jogar» e sigam o tutorial. Depois: olhos aqui.', a: 'A roda vai girar para cada um de vocês.', creators: true }
@@ -671,47 +726,47 @@ const ROOM_INTRO = [
 
 /* ---------- Missões: goal = o desafio (com humor), steps = como fazer ---------- */
 const MISSIONS = [
-  { icon: '📄', title: 'Lê o briefing', cap: 'Ler um briefing e prever problemas', ach: 'Leitor de Briefings', time: '1 min', brief: true,
+  { icon: '📄', title: 'Lê o briefing', cap: 'Ler um briefing e prever problemas', ach: 'Leitor de Briefings', time: '2 min', brief: true,
     goal: 'Mostra o briefing ao Copilot. Ele lê mais depressa do que tu. Não leves a mal.',
     steps: ['Carrega em «📋 Copiar prompt». O briefing já vai lá dentro.', 'No Copilot, cola com Ctrl+V e envia.', 'Lê a resposta. O estagiário já percebeu o cliente. E tu?'],
     prompts: ['Crio conteúdos para as redes sociais. Este é o briefing de um cliente novo:\n\n{briefing}\n\nExplica-me o cliente e o produto em 3 frases. Depois diz-me 3 coisas que podem correr mal nesta campanha.'],
     done: 'Leste a resposta? Missão cumprida.' },
-  { icon: '🕵️', title: 'Descobre o teu público', cap: 'Brainstorming, persona e pesquisa na web, com fontes', ach: 'Detetive de Públicos', time: '4 min',
+  { icon: '🕵️', title: 'Descobre o teu público', cap: 'Brainstorming, persona e pesquisa na web, com fontes', ach: 'Detetive de Públicos', time: '5 min',
     goal: 'O cliente não sabe a quem vender isto. Tu também não. Mas o Copilot tem 5 ideias. Pelo menos.',
     steps: ['Copia o 1.º prompt. O Copilot dá-te 5 públicos, do óbvio ao absurdo.', 'Escolhe um e escreve-o no campo. O mais improvável que ainda faça sentido.', 'Copia o 2.º prompt. O Copilot cria a persona e procura um facto real, com link.', 'Clica no link e confirma. Depois escreve o nome e a idade da persona.'],
     prompts: ['Quero vender este produto: {prenda}. Superpoder: {poder} Defeito: {mas} Dá-me 5 públicos-alvo improváveis em Portugal, do mais óbvio ao mais absurdo. Uma frase para cada: porque é que iam comprar isto?',
       'Escolho este público: {publico}. Cria uma persona para ele: nome, idade, um dia típico, 3 frases que diz sempre e porque é que ia comprar isto. Depois procura 1 facto real e atual sobre este público em Portugal (um número ou um estudo), com a fonte e o link.'],
     tip: '🎤 No palco, começas por aqui: «Isto é para a Dona Graça, 71…». E clica na fonte: o Copilot também se engana.',
     inputs: [{ k: 'publico', label: 'O público que escolheste', ph: 'Ex.: porteiras de Lisboa', req: true, at: 1 }, { k: 'persona', label: 'Nome e idade da persona', ph: 'Ex.: Dona Graça, 71 anos', req: true }] },
-  { icon: '💡', title: 'Escreve o pitch', cap: 'Ideias e argumentos de venda', ach: 'Máquina de Slogans', time: '2 min',
+  { icon: '💡', title: 'Escreve o pitch', cap: 'Ideias e argumentos de venda', ach: 'Máquina de Slogans', time: '3 min',
     goal: 'Dá um nome ao produto e um slogan que não sai da cabeça. O defeito? Vira vantagem.',
     steps: ['Copia o prompt para o Copilot.', 'Escolhe o melhor nome e o melhor slogan. Ou junta dois.', 'Escreve-os abaixo.'],
     prompts: ['O produto é: {prenda}. Superpoder: {poder} Defeito: {mas} Dá-me 5 nomes e 5 slogans para este produto. Transforma o defeito numa vantagem. Dá-me 3 razões para a minha persona ({persona}, {publico}) comprar isto.'],
     tip: '💬 Não gostas? Pede «mais curto», «mais engraçado» ou «outra vez». Ele não se ofende.',
     inputs: [{ k: 'nome', label: 'Nome do produto', ph: 'Ex.: Tupperware Express', req: true }, { k: 'slogan', label: 'Slogan', ph: 'Ex.: Volta sempre. Como a mãe.', req: true }] },
-  { icon: '🎁', title: 'Cria a imagem', cap: 'Criar e editar imagens', ach: 'Fábrica de Prendas', time: '3 min', image: true,
+  { icon: '🎁', title: 'Cria a imagem', cap: 'Criar e editar imagens', ach: 'Fábrica de Prendas', time: '4 min', image: true,
     goal: 'O produto não existe. Mas vai ter foto de catálogo. Com laço.',
     steps: ['Copia o 1.º prompt. Espera pela imagem: demora um bocadinho.', 'Copia o 2.º prompt para a melhorar. Não comeces do zero: pede mudanças.', 'Traz a imagem para aqui: arrasta, cola (Ctrl+V) ou escolhe o ficheiro.'],
     prompts: ['Cria uma foto de catálogo do produto «{nome}»: {prenda}. Fotografia de produto profissional, fundo de Natal, sem pessoas.',
       'Agora mais natalício: neve, luzes e um grande laço vermelho.'],
     tip: '🏷️ O jogo põe a etiqueta «Imagem criada com IA». Nada de caras de pessoas reais.' },
-  { icon: '🎬', title: 'Cria o guião', cap: 'Escrever num formato e num tempo certo', ach: 'Guionista de Ouro', time: '2 min',
+  { icon: '🎬', title: 'Cria o guião', cap: 'Escrever num formato e num tempo certo', ach: 'Guionista de Ouro', time: '3 min',
     goal: 'Transforma tudo num guião de {dur} segundos. Nem mais um. O gongo não perdoa.',
     steps: ['Copia o prompt para o Copilot.', 'Lê o guião em voz baixa, com o relógio. Cabe em {dur} segundos?', 'Não cabe? Pede: «Corta para {dur} segundos.»'],
     prompts: ['Escreve o guião de um {formato} com {dur} segundos para vender o produto «{nome}». Público: {persona} ({publico}). Começa com 1 frase a apresentar a persona («Isto é para…»). Usa o slogan «{slogan}». Marca os tempos (0–10 s, 10–20 s…). Frases curtas, para dizer em voz alta.'] },
-  { icon: '🎻', title: 'Muda o estilo', cap: 'Mudar o tom e o estilo', ach: 'Camaleão de Estilos', time: '2 min',
+  { icon: '🎻', title: 'Muda o estilo', cap: 'Mudar o tom e o estilo', ach: 'Camaleão de Estilos', time: '2,5 min',
     goal: 'Agora em estilo «{estilo}». Exagera. Depois exagera mais um bocadinho.',
     steps: ['Copia o 1.º prompt.', 'Copia o 2.º prompt. Mais drama, sempre.', 'Já atendeste o cliente? Põe o pedido dele no guião.'],
     prompts: ['Reescreve o guião em estilo «{estilo}». Mantém os {dur} segundos.', 'Mais exagerado! Mais drama! Mantém o tempo.'],
     tip: '📞 Ainda não te ligaram? O cliente liga agora. Atende!' },
-  { icon: '😬', title: 'Teste de mercado', cap: 'Role-play e feedback', ach: 'Sobrevivente do Teste', time: '2 min',
+  { icon: '😬', title: 'Teste de mercado', cap: 'Role-play e feedback', ach: 'Sobrevivente do Teste', time: '3 min',
     goal: 'O Copilot vira a tua persona e dá-te uma nota de 0 a 10. Prepara o coração.',
     steps: ['Copia o 1.º prompt. A persona lê o guião e dá a nota.', 'Copia o 2.º prompt. O Copilot melhora o guião.', 'Põe a nota abaixo. Cola o guião final, em português.'],
     prompts: ['Agora és a minha persona: {persona} ({publico}). Lê o meu guião e dá-me uma nota de 0 a 10. Sê brutalmente honesto. O que mudavas?',
       'Melhora o guião com estas notas. Não te esqueças do pedido do cliente: {regra}'],
-    tip: '📺 Este guião aparece no ecrã grande, no teu cartão. Sem pressão.',
-    inputs: [{ k: 'nota', label: 'Nota da persona', type: 'range' }, { k: 'script', label: 'Cola aqui o guião final, em português. É isto que aparece no ecrã grande.', type: 'area', req: true }] },
-  { icon: '🌍', title: 'Traduz e entrega', cap: 'Traduzir e adaptar', ach: 'Poliglota de Natal', time: '2 min',
+    tip: '🎤 É este guião que vais ler no palco, no modo teleponto. Sem pressão.',
+    inputs: [{ k: 'nota', label: 'Nota da persona', type: 'range' }, { k: 'script', label: 'Cola aqui o guião final, em português. É o teu teleponto no palco.', type: 'area', req: true }] },
+  { icon: '🌍', title: 'Traduz e entrega', cap: 'Traduzir e adaptar', ach: 'Poliglota de Natal', time: '2,5 min',
     goal: 'O cliente quer lançar lá fora. As piadas também viajam? Vamos ver.',
     steps: ['Escolhe a língua: inglês ou espanhol.', 'Copia o prompt para o Copilot.', 'Cola a tradução abaixo. Fica só para ti: não aparece no ecrã.'],
     prompts: ['Traduz o meu guião para {lingua}. Mantém o estilo e as piadas. Se uma piada não funcionar, adapta-a e diz-me o que mudaste.'],
@@ -719,7 +774,37 @@ const MISSIONS = [
 ];
 
 const LEVELS = [[0, 'Conta Nova'], [150, 'Nano-influencer'], [350, 'Micro-influencer'], [550, 'Verificado ✔'], [800, 'Viral de Natal']];
-const PACE = [1, 5, 6.5, 9, 11, 12.5, 14, 16]; /* minutos acumulados sugeridos por missão */
+/* v6: tempos realistas por missão (ler, copiar, esperar pelo Copilot, escolher, colar, corrigir). Total: 25 min. */
+const MDUR = [2, 5, 3, 4, 3, 2.5, 3, 2.5];
+const PACE = MDUR.reduce((a, d) => (a.push((a.length ? a[a.length - 1] : 0) + d), a), []); /* minutos acumulados */
+
+/* v6: o ecrã grande é o guia. Para cada missão: o que é (x), o que fazer no portátil (do) e «Perdido?» (lost). */
+const GUIDE = [
+  { x: 'O Copilot lê o briefing e diz o que pode correr mal.',
+    do: ['No portátil: escreve o teu código e carrega em «▶ Começar».', 'Missão 1: «📋 Copiar prompt». No Copilot: Ctrl+V e Enter.', 'Lê a resposta. Depois: «✅ Missão cumprida».'],
+    lost: 'Não sabes o teu código? Está no 🧩 Mural. Pergunta.' },
+  { x: 'Para quem é a prenda? O Copilot dá ideias. Tu escolhes. E crias a persona.',
+    do: ['1.º prompt: o Copilot dá-te 5 públicos. Escolhe um e escreve-o.', '2.º prompt: o Copilot cria a persona e procura um facto real, com link.', 'Clica no link e confirma. Escreve o nome e a idade da persona.'],
+    lost: 'O link não abre? Pede ao Copilot: «Dá-me outra fonte.»' },
+  { x: 'Um nome e um slogan que não saem da cabeça. O defeito vira vantagem.',
+    do: ['Copia o prompt para o Copilot.', 'Escolhe o melhor nome e o melhor slogan. Ou junta dois.', 'Escreve-os no portátil.'],
+    lost: 'Não gostas? Pede: «mais curto», «mais engraçado», «outra vez».' },
+  { x: 'O produto não existe. Mas vai ter foto de catálogo. Com laço.',
+    do: ['1.º prompt: o Copilot cria a imagem. Espera um bocadinho.', '2.º prompt: pede mudanças. Não comeces do zero.', 'Traz a imagem para o jogo: arrasta, cola (Ctrl+V) ou escolhe o ficheiro.'],
+    lost: 'A imagem não sai? Menos palavras. Ou: «Continuar com um emoji 🎁».' },
+  { x: 'Tudo num guião com o tempo certo. O gongo não perdoa.',
+    do: ['Copia o prompt. O guião já vem com o teu formato e o teu tempo.', 'Lê-o em voz baixa, com o relógio do telemóvel. Cabe?', 'Não cabe? Pede: «Corta para 30 segundos.» (ou 45, ou 60).'],
+    lost: 'O teu tempo (30, 45 ou 60 segundos) está no portátil, no briefing.' },
+  { x: 'Agora no teu estilo. Exagera. Depois exagera mais um bocadinho.',
+    do: ['1.º prompt: o guião no teu estilo.', '2.º prompt: mais drama. Sempre.', 'Já atendeste o cliente? Põe o pedido dele no guião.'],
+    lost: '📞 Ainda não te ligaram? O cliente liga agora. Atende!' },
+  { x: 'O Copilot vira a tua persona e dá uma nota de 0 a 10.',
+    do: ['1.º prompt: a persona lê o guião e dá a nota.', '2.º prompt: o Copilot melhora o guião.', 'Põe a nota e cola o guião final, em português.'],
+    lost: 'Nota baixa? Ótimo. É para isso que serve o teste.' },
+  { x: 'O cliente quer lançar lá fora. As piadas também viajam?',
+    do: ['Escolhe a língua: inglês ou espanhol.', 'Copia o prompt. Cola a tradução no portátil. Fica só para ti.', '«✅ Missão cumprida». Depois: «🎬 O meu vídeo».'],
+    lost: 'Sem tempo? Entrega o que tens. Um pitch imperfeito é melhor do que nenhum.' }
+];
 
 const PAD = [
   { e: '👏', t: 'Aplausos', fx: 'applause' }, { e: '😮', t: 'Ohhh!', fx: 'ohh' }, { e: '🥁', t: 'Tambores', fx: 'drum' },
@@ -734,8 +819,8 @@ const TIPS = [
   '🎭 As personas são inventadas. Nunca uses pessoas reais.',
   '🏷️ Usaste IA? Diz que é IA.',
   '📞 Atenção: o cliente vai ligar…',
-  '📋 No fim: copiem o cartão para o chat do Teams.',
-  '⭐ Cumpriste o pedido do cliente? São +10 pontos no palco.'
+  '🎤 No palco, começa pela tua persona.',
+  '⭐ Cumpriste o pedido do cliente? +1 ponto no palco.'
 ];
 
 /* Ajuda rápida no portátil (botão ❓) */
@@ -743,8 +828,9 @@ const HELP = [
   ['🤖 Como funciona uma missão?', 'Lê o desafio. Carrega em «📋 Copiar prompt». Cola no Copilot (Ctrl+V). Escolhe o melhor. Traz para aqui. Carrega em «✅ Missão cumprida».'],
   ['📞 Perdi a chamada!', 'Calma. Carrega em «📞 Ligar de volta», em cima. O cliente atende sempre. Infelizmente.'],
   ['🖼️ O Copilot não faz a imagem.', 'Tenta outra vez, com menos palavras. Se não der: «Continuar com um emoji 🎁». Também conta.'],
-  ['⏰ Acabou o tempo.', 'Vai à última missão, cola o que tens e copia o cartão. Um pitch imperfeito é melhor do que nenhum.'],
-  ['📋 Como entrego?', 'No fim: «📋 Copiar cartão». No chat do Teams da sessão: Ctrl+V e Enviar.'],
+  ['⏰ Acabou o tempo.', 'Vai à última missão, cola o que tens e entrega. Um pitch imperfeito é melhor do que nenhum.'],
+  ['✅ Como entrego?', 'Na última missão: «✅ Missão cumprida». O jogo guarda tudo. Não tens de enviar nada.'],
+  ['😵 Estou perdido.', 'Olha para o ecrã grande: mostra a missão de agora e o que fazer.'],
   ['🗳️ Como voto?', 'Depois de cada pitch, escreve no chat do Teams só um número, de 1 a 10. Em ti não vale.'],
   ['🎵 E a música?', 'Toca no ecrã grande quando o teu pitch começa. É a música do teu estilo. Queres ouvir antes? No fim das missões: «🎧 Ouvir a minha música».'],
   ['🎬 E o vídeo?', 'No fim das missões, o jogo faz um vídeo e um carrossel com o teu jogo. Uma lembrança. Fica neste portátil. É tua.']
@@ -978,9 +1064,11 @@ const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const QS = new URLSearchParams(location.search);
 const FAST = QS.has('rapido');
-const PREP_SEC = FAST ? 180 : 16 * 60;
-const CALL_BASE = FAST ? 15 : 120;
-const CALL_GAP = FAST ? 10 : 60;
+const MSUM = MDUR.reduce((a, b) => a + b, 0) * 60;
+const PREP_SEC = FAST ? 180 : MSUM; /* v6: 25 minutos realistas */
+const MSEC = MDUR.map(d => d * 60 * PREP_SEC / MSUM);
+const CALL_BASE = FAST ? 15 : 240; /* v6: chamadas entre os 4 e os 11,5 min, antes do guião */
+const CALL_GAP = FAST ? 10 : 90;
 const rnd = n => Math.floor(Math.random() * n);
 const mmss = s => { s = Math.max(0, Math.ceil(s)); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
 
@@ -1218,7 +1306,7 @@ function homeRender() {
     <div class="hero-copy">
       <div class="kicker">🎄 Edição de Natal · com ${cpi()} Copilot</div>
       <h1 class="title xl">${tlogo()}O Pitch<br>Impossível</h1>
-      <p class="lead">Uma prenda que não existe. Um cliente impossível. Tu, o Copilot e 16 minutos para salvar o Natal.</p>
+      <p class="lead">Uma prenda que não existe. Um cliente impossível. Tu, o Copilot e 25 minutos para salvar o Natal.</p>
       <div class="modes">
         <button class="mode" data-act="mode" data-arg="player"><span class="mi">💻</span><b>Vou jogar</b><small>Para os criadores. Começa aqui.</small></button>
         <button class="mode alt" data-act="mode" data-arg="host"><span class="mi">📺</span><b>Ecrã grande</b><small>Para a anfitriã: rodas, palco e votos.</small></button>
@@ -1280,27 +1368,67 @@ ACT.wipe = () => {
 
 /* ================= ANFITRIÃ (ecrã grande) ================= */
 let H = store.get('pi_host');
-function newHost() { return { screen: 'setup', n: 6, names: ['', '', '', '', '', ''], ag: Array.from({ length: 6 }, () => ({ picks: noPicks(), score: null, bonus: false })), cur: 0, prepStart: null, pausedAt: null, pausedTotal: 0, extra: 0, sel: 0, crown: null, ln: 0 }; }
+function newHost() { return { screen: 'setup', n: 6, names: ['', '', '', '', '', ''], ag: Array.from({ length: 6 }, () => ({ picks: noPicks(), score: null, bonus: false })), cur: 0, prepStart: null, pausedAt: null, pausedTotal: 0, extra: 0, mx: [0, 0, 0, 0, 0, 0, 0, 0], skip: 0, gameStart: null, sel: 0, crown: null, ln: 0 }; }
 if (!H || !H.ag) H = newHost();
 if (!H.names) H.names = ['', '', '', '', '', ''];
 /* nome no ecrã grande: o nome verdadeiro (se a anfitriã o escreveu) ou o alter ego de Natal */
 const nm = i => (H.names && String(H.names[i] || '').trim()) || CREATORS[i];
 const saveH = () => store.set('pi_host', H);
-const CARDS = {};
-for (let i = 0; i < 6; i++) { const c = store.get('pi_card_' + i); if (c) CARDS[i] = c; }
 const HW = { rot: 0 };
 let CLAP = null, SPINNING = false, HTIMER = null, ST = { phase: 'ready' }, GSEL = null, MUS = null;
 const SPIN_QUIPS = ['4 rodas. 4 surpresas. Zero devoluções.', 'Agora o superpoder. E o defeito. Há sempre um defeito.', 'Agora o formato. E o relógio.', 'Por fim, o estilo. Com banda sonora.'];
 
 const HSTEPS = [['setup', '⚙️ Preparar'], ['title', '🎄 Abertura'], ['intro', '📩 Regras'], ['spin', '🎰 Rodas'], ['mural', '🧩 Mural'], ['prep', '⏱️ Missões'], ['stage', '🎤 Palco'], ['gallery', '🖼️ Galeria'], ['results', '🏆 Vencedores']];
-function hostGo(s) { if (MUS) { MUS.stop(); MUS = null; } clearInterval(HTIMER); HTIMER = null; clearTimeout(CLAP); closeOverlay(); $('.ptimer')?.remove(); $('.stamp')?.remove(); if (s === 'stage') ST = { phase: 'ready' }; H.screen = s; saveH(); hostRender(); scrollTo(0, 0); }
+function hostGo(s) { if (MUS) { MUS.stop(); MUS = null; } clearInterval(HTIMER); HTIMER = null; clearTimeout(CLAP); closeOverlay(); $('.ptimer')?.remove(); $('.stamp')?.remove(); if (s === 'stage') ST = { phase: 'ready' }; if (s !== 'setup' && !H.gameStart) H.gameStart = Date.now(); H.screen = s; saveH(); hostRender(); scrollTo(0, 0); }
 ACT.hgo = s => hostGo(s);
+/* v5.4: navegação livre da anfitriã: ◀ ▶ na barra, 🧭 Mapa, teclas ← → (e PageUp/PageDown do comando). Nada se perde. */
+const hIdx = () => Math.max(0, HSTEPS.findIndex(([k]) => k === H.screen));
+const navBusy = () => SPINNING ? '🎰 Espera que a roda pare.' : (H.screen === 'stage' && ST.phase === 'pitch') ? '🎤 Pitch a decorrer. Primeiro: ⏹ Terminar já.' : '';
+function hostStep(d) {
+  const busy = navBusy(); if (busy) return toast(busy);
+  if (H.screen === 'prep' && H.prepStart) { const i = mNow().i;
+    if (d > 0 && i < MISSIONS.length) return ACT.mjump(i + 1);
+    if (d < 0 && i > 0) return ACT.mjump(Math.min(i, MISSIONS.length) - 1); }
+  if (H.screen === 'intro') { const k = H.ln || 0;
+    if (d > 0 && k < ROOM_INTRO.length - 1) { H.ln = k + 1; saveH(); AU.sfx.click(); return hIntro(); }
+    if (d < 0 && k > 0) { H.ln = k - 1; saveH(); AU.sfx.click(); return hIntro(); } }
+  const j = hIdx() + d; if (j < 0 || j >= HSTEPS.length) return;
+  const to = HSTEPS[j][0]; if (to === 'intro') H.ln = d > 0 ? 0 : ROOM_INTRO.length - 1;
+  hostGo(to);
+}
+ACT.hprev = () => hostStep(-1);
+ACT.hnext = () => hostStep(1);
+ACT.hmap = () => {
+  if (SPINNING) return toast('🎰 Espera que a roda pare.');
+  const cur = H.screen, seats = H.ag.slice(0, H.n);
+  const sub = {
+    intro: ROOM_INTRO.map((x, i) => `<button class="mchip ${cur === 'intro' && (H.ln || 0) === i ? 'on' : ''}" data-act="hjump" data-arg="intro:${i}" title="${esc(x.t)}">${i + 1}</button>`).join(''),
+    spin: seats.map((a, i) => { const ok = stepOf(a) >= NW; return `<button class="mchip ${cur === 'spin' && H.cur === i ? 'on' : ''} ${ok ? 'ok' : ''}" data-act="hjump" data-arg="spin:${i}">${AG_EMO[i]} ${esc(nm(i))}${ok ? ' ✔' : ''}</button>`; }).join(''),
+    prep: MISSIONS.map((m, i) => `<button class="mchip ${cur === 'prep' && H.prepStart && mNow().i === i ? 'on' : ''}" data-act="hjump" data-arg="prep:${i}" title="${esc(m.title)}">${m.icon} ${i + 1}</button>`).join(''),
+    stage: seats.map((a, i) => { const v = avgOf(i).cnt; return `<button class="mchip ${cur === 'stage' && H.sel === i ? 'on' : ''} ${v ? 'ok' : ''}" data-act="hjump" data-arg="stage:${i}">${i + 1}. ${AG_EMO[i]} ${esc(nm(i))}${v ? ' ✔' : ''}</button>`; }).join(''),
+  };
+  overlay(`<div class="panel hmap"><div class="kicker">🧭 Mapa do jogo · vai para onde quiseres</div>
+    <ol class="mlist">${HSTEPS.map(([k, t]) => `<li class="${k === cur ? 'on' : ''}"><button class="btn ${k === cur ? 'gold' : 'ghost'} sm" data-act="hjump" data-arg="${k}">${t}</button>${sub[k] ? `<div class="msub">${sub[k]}</div>` : ''}</li>`).join('')}</ol>
+    <p class="muted">Nada se perde: rodas, relógio e votos ficam guardados. Teclas: ← → = etapa anterior / seguinte · M = este mapa.</p>
+    ${navBusy() ? `<p class="muted">⚠️ ${navBusy()} Se saltares, o pitch pára.</p>` : ''}
+    <div class="center mt"><button class="btn ghost" data-act="closeov" data-key="space">✖ Fechar</button></div></div>`);
+};
+ACT.hjump = arg => {
+  const [k, n] = String(arg).split(':'); if (!HSTEPS.some(([x]) => x === k)) return;
+  if (n != null) { const m = +n;
+    if (k === 'intro') H.ln = Math.max(0, Math.min(ROOM_INTRO.length - 1, m));
+    if (k === 'spin' && m >= 0 && m < H.n) { H.cur = m; HW.rot = 0; }
+    if (k === 'stage' && m >= 0 && m < H.n) H.sel = m; }
+  hostGo(k);
+  if (k === 'prep' && n != null && +n >= 0 && +n < MISSIONS.length) ACT.mjump(+n);
+};
 ACT.fs = () => toggleFS();
 
 function hostChrome(inner, opts = {}) {
-  const nav = `<nav class="hnav">${HSTEPS.map(([k, t]) => `<button data-act="hgo" data-arg="${k}" class="${H.screen === k ? 'on' : ''}">${t}</button>`).join('')}</nav>`;
+  const hi = hIdx();
+  const nav = `<nav class="hnav" aria-label="Etapas do jogo"><button class="hn-arr" data-act="hprev" title="Etapa anterior (←)" aria-label="Etapa anterior">◀</button>${HSTEPS.map(([k, t], i) => { const [e, ...w] = t.split(' '); return `<button data-act="hgo" data-arg="${k}" class="${H.screen === k ? 'on' : i < hi ? 'past' : ''}" title="${esc(w.join(' '))}"><span class="e">${e}</span><span class="t"> ${esc(w.join(' '))}</span></button>`; }).join('')}<button class="hn-arr" data-act="hnext" title="Etapa seguinte (→)" aria-label="Etapa seguinte">▶</button><button class="hn-map" data-act="hmap" title="Mapa do jogo (M)">🧭 Mapa</button></nav>`;
   const pad = opts.pad ? `<div class="pad">${PAD.map((p, i) => `<button data-act="pad" data-arg="${i}" id="pad${i}"><kbd>${i + 1}</kbd>${p.e} ${p.t}</button>`).join('')}</div>` : '';
-  return `<div class="hostscr">${inner}</div>` + pad + nav + `<button class="btn ghost sm fsbtn" data-act="fs" title="Ecrã inteiro (F)">⛶</button>${homeBtn}`;
+  return `<div class="hostscr">${inner}</div>` + pad + nav + `<div class="hclock" id="hclock" title="Hora e tempo de jogo">${clockPill()}</div><button class="btn ghost sm fsbtn" data-act="fs" title="Ecrã inteiro (F)">⛶</button>${homeBtn}`;
 }
 ACT.pad = i => { const p = PAD[+i]; AU.sfx[p.fx](); const b = $('#pad' + i); if (b) { b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 300); } };
 
@@ -1321,6 +1449,8 @@ function hSetup() {
         <h3 class="mt">✍️ Nomes (opcional)</h3>
         <p class="muted">Aparecem nas rodas, no palco e nos vencedores. Vazio = fica o nome de Natal.</p>
         <div class="names">${CREATORS.slice(0, H.n).map((a, i) => `<label class="nmrow"><span>${AG_EMO[i]}</span><input type="text" maxlength="24" data-hname="${i}" value="${esc(H.names[i] || '')}" placeholder="${esc(a)}"></label>`).join('')}</div>
+        <h3 class="mt">🕐 Plano · cerca de ${PLAN_MIN} min</h3>
+        <ul class="plan">${PLAN.map(([t, m]) => `<li><span>${t}</span><b>${m} min</b></li>`).join('')}</ul>
         <h3 class="mt">🔊 Testes</h3>
         <div class="row">
           <button class="btn ghost" data-act="t-ring">📞 Telefone</button>
@@ -1334,10 +1464,12 @@ function hSetup() {
         <h3>✅ Antes de começar</h3>
         <ul class="checks">
           <li>Teams: partilha este ecrã com <b>«Incluir som do computador»</b>.</li>
-          <li>Chat do Teams à vista: é lá que chegam os cartões e os votos.</li>
+          <li>Chat do Teams à vista: é lá que chegam os votos.</li>
+          <li>Não tens de colar nada: o ecrã grande guia a sala, missão a missão, com relógio.</li>
           <li>Portáteis: abrir o jogo → <b>«Vou jogar»</b>. O tutorial explica o resto.</li>
           <li>Portáteis: Copilot aberto, som no máximo, no chat do Teams (sem áudio da reunião).</li>
           <li>Tecla <b>Espaço</b> = botão principal · <b>1–8</b> = sons · <b>F</b> = ecrã inteiro.</li>
+          <li>Andar livremente: <b>◀ ▶</b> ou teclas <b>← →</b> = etapa anterior / seguinte (nas missões: missão a missão) · <b>🧭 Mapa</b> (tecla <b>M</b>) = saltar para qualquer etapa, criador ou pitch. Nada se perde.</li>
         </ul>
         <h3 class="mt">🎤 O que dizer (simples)</h3>
         <ol class="say">
@@ -1345,11 +1477,9 @@ function hSetup() {
           <li><b>Portáteis:</b> «Abram o jogo. Carreguem em "Vou jogar".»</li>
           <li><b>Rodas:</b> «${esc(nm(0))}, é a tua vez. Vamos rodar!»</li>
           <li><b>Código:</b> «Escreve o teu código no portátil.»</li>
-          <li><b>Missões:</b> «Têm 16 minutos. O jogo explica tudo. Atenção: o cliente vai ligar!»</li>
-          <li><b>Fim das missões:</b> «Copiem o cartão para o chat do Teams.»</li>
-          <li><b>Palco:</b> «${esc(nm(0))}, ao palco! Começa pela tua persona.»</li>
+          <li><b>Missões:</b> «Têm 25 minutos. O ecrã grande mostra a missão de cada momento. Perdidos? Olhem para aqui. Atenção: o cliente vai ligar!» O relógio avança sozinho.</li>
           <li><b>Fim das missões:</b> «Façam o vosso vídeo. Depois: olhos no palco.»</li>
-          <li><b>Palco:</b> carrega em <b>▶ Começar</b>: música + cronómetro. 🔔 = faltam 5 s. 🪘 = fim.</li>
+          <li><b>Palco:</b> «${esc(nm(0))}, ao palco! Começa pela tua persona.» Carrega em <b>▶ Começar</b>: música + cronómetro. 🔔 = faltam 5 s. 🪘 = fim.</li>
           <li><b>Depois de cada pitch:</b> «Votem no chat do Teams: só um número, de 1 a 10.» Regista os votos no ecrã.</li>
           <li><b>Fim:</b> «E o prémio vai para…» Depois: «Obrigada! Feliz Natal!»</li>
         </ol>
@@ -1361,7 +1491,7 @@ function hSetup() {
     </div></div>`);
 }
 ACT.hn = n => { H.n = +n; if (H.cur >= H.n) H.cur = 0; saveH(); hSetup(); };
-ACT.hreset = () => { if (!confirm('Começar um jogo novo? As rodas, notas e cartões são apagados.')) return; H = newHost(); for (let i = 0; i < 6; i++) { store.del('pi_card_' + i); delete CARDS[i]; } saveH(); hSetup(); };
+ACT.hreset = () => { if (!confirm('Começar um jogo novo? As rodas, notas e cartões são apagados.')) return; H = newHost(); for (let i = 0; i < 6; i++) store.del('pi_card_' + i); saveH(); hSetup(); };
 ACT['t-ring'] = () => { const stop = AU.ring(); setTimeout(stop, 3000); };
 ACT['t-voice'] = () => { const a = new Audio(VOICES.hater); a.play().catch(() => toast('⚠️ Não consegui tocar a voz.')); setTimeout(() => a.pause(), 7000); };
 let TMI = 0;
@@ -1379,7 +1509,7 @@ function hTitle() {
     <div class="hero-copy">
       <div class="kicker">🎄 Edição de Natal · com ${cpi()} Copilot</div>
       <h1 class="title xl">${tlogo()}O Pitch<br>Impossível</h1>
-      <p class="lead">Uma prenda que não existe.<br>Um cliente impossível.<br>16 minutos com o Copilot.</p>
+      <p class="lead">Uma prenda que não existe.<br>Um cliente impossível.<br>25 minutos com o Copilot.</p>
       <button class="btn gold huge pulse" data-act="hgo" data-arg="intro" data-key="space">▶ Press start</button>
     </div></div>`);
   idleWheel($('#hw'));
@@ -1498,70 +1628,104 @@ function hMural() {
   AU.sfx.bells();
 }
 
-/* ---- missões (16 min) ---- */
-function prepElapsed() { if (!H.prepStart) return 0; const end = H.pausedAt || Date.now(); return (end - H.prepStart - H.pausedTotal) / 1000; }
+/* ---- v6: missões guiadas. O ecrã grande é o guia: missão de agora, o que fazer, «Perdido?», relógio da missão e relógio total. Avança sozinho. ---- */
+const PLAN = [['🎄 Abertura e regras', 3], ['🎰 Rodas', 6], ['⏱️ Missões', Math.round(PREP_SEC / 60)], ['🎬 Vídeo', 3], ['🎤 Palco e votos', 10], ['🏆 Vencedores', 2]];
+const PLAN_MIN = PLAN.reduce((a, [, m]) => a + m, 0);
+const hhmm = d => { const x = new Date(d); return String(x.getHours()).padStart(2, '0') + ':' + String(x.getMinutes()).padStart(2, '0'); };
+function clockPill() { const g = H.gameStart ? Math.max(0, Math.floor((Date.now() - H.gameStart) / 60000)) : null; return `🕚 ${hhmm(Date.now())}${g != null ? ` · jogo: ${g} de ~${PLAN_MIN} min` : ''}`; }
+setInterval(() => { if (MODE === 'host') { const c = $('#hclock'); if (c) c.textContent = clockPill(); } }, 5000);
+const mLabel = sec => { const m = sec / 60; return (Number.isInteger(m) ? m : m.toFixed(1).replace('.', ',')) + ' min'; };
+function mDur(i) { return MSEC[i] + ((H.mx && H.mx[i]) || 0); }
+function mEnds() { let t = 0; return MSEC.map((_, i) => (t += mDur(i))); }
+function prepElapsed() { if (!H.prepStart) return 0; const end = H.pausedAt || Date.now(); return Math.max(0, (end - H.prepStart - H.pausedTotal) / 1000 + (H.skip || 0)); }
+function mNow() {
+  const el = prepElapsed(), E = mEnds(), N = E.length; let i = E.findIndex(e => el < e); if (i < 0) i = N;
+  const total = E[N - 1]; return { el, i, left: i < N ? E[i] - el : 0, tleft: Math.max(0, total - el), total };
+}
+const mStart = k => (k ? mEnds()[k - 1] : 0);
+const gRing = txt => `<div class="bigclock gclock" id="gc"><svg viewBox="0 0 120 120"><defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4DADFF"/><stop offset=".5" stop-color="#9543FF"/><stop offset="1" stop-color="#DE4BFF"/></linearGradient></defs><circle cx="60" cy="60" r="52" class="trk"/><circle cx="60" cy="60" r="52" class="prg" id="gcp"/></svg><b id="gcn">${txt}</b></div>`;
+let LASTM = -1, ENDED = false, LASTTIP = -1;
 function hPrep() {
-  $('#app').innerHTML = hostChrome(`<div class="prep">
-    <div class="panel">
-      <div class="kicker center">⏱️ Missões no Copilot</div>
-      <div class="bigtimer" id="bt">${mmss(PREP_SEC + H.extra)}</div>
-      <div class="ladder">${MISSIONS.map((m, i) => `<div class="rung" id="rg${i}"><span>${m.icon}</span>${i + 1}. ${m.title}</div>`).join('')}</div>
-      <div class="tipline" id="tip">${TIPS[0]}</div>
-      <div class="row center-row">
-        ${H.prepStart ? `<button class="btn ghost" data-act="ppause">${H.pausedAt ? '▶ Continuar' : '⏸ Pausa'}</button><button class="btn ghost" data-act="pplus">+1 min</button>`
-          : `<button class="btn green huge" data-act="hpstart" data-key="space">▶ Começar! (16 min)</button>`}
-        <button class="btn gold" data-act="hgo" data-arg="stage" ${H.prepStart ? 'data-key="space"' : ''}>🎤 Ir para o palco</button>
-      </div>
-    </div>
-    <div class="side">
-      <div class="panel now">
-        <div class="kicker">👉 O que fazer agora</div>
-        <ol class="steps big-steps">
-          <li>💻 Façam as missões no portátil. O jogo explica tudo.</li>
-          <li>📞 Quando o telefone tocar: atendam!</li>
-          <li>📋 No fim: copiem o cartão para o chat do Teams.</li>
-        </ol>
-      </div>
-      <div class="panel calls">
-        <div class="kicker">📞 O cliente vai ligar…</div>
-        ${H.ag.slice(0, H.n).map((a, i) => `<div class="cl" id="cl${i}"><span>${AG_EMO[i]} ${nm(i)}</span><span id="cs${i}">—</span></div>`).join('')}
-      </div>
-    </div></div>`, { pad: true });
+  clearInterval(HTIMER); HTIMER = null;
+  const started = !!H.prepStart, S = mNow(), N = MISSIONS.length, i = Math.min(S.i, N - 1), done = started && S.i >= N;
+  LASTM = started ? S.i : -1;
+  const ladder = `<div class="gladder">${MISSIONS.map((m, k) => `<button class="grung ${started && k === S.i ? 'now' : ''} ${started && k < S.i ? 'past' : ''}" data-act="mjump" data-arg="${k}" title="Ir para a missão ${k + 1}"><span>${m.icon}</span><b>${k + 1}. ${esc(m.title)}</b><em>${mLabel(mDur(k))}</em></button>`).join('')}</div>`;
+  const calls = `<div class="panel calls"><div class="kicker">📞 O cliente vai ligar…</div>
+        ${H.ag.slice(0, H.n).map((a, k) => `<div class="cl" id="cl${k}"><span>${AG_EMO[k]} ${esc(nm(k))}</span><span id="cs${k}">—</span></div>`).join('')}</div>`;
+  let main;
+  if (!started) {
+    main = `<div class="panel gmain"><div class="kicker">⏱️ Missões no Copilot</div>
+      <h1 class="title lg">${N} missões · ${Math.round(PREP_SEC / 60)} minutos</h1>
+      <p class="lead">Cada missão tem o seu tempo. Dá para ler, experimentar e corrigir.</p>
+      <div class="kicker mt">👉 No portátil, agora</div>
+      <ol class="steps big-steps"><li>Escreve o teu código da sorte.</li><li>Lê o briefing. Depois: «▶ Começar».</li><li>Perdido? Olha para aqui: este ecrã mostra a missão de cada momento.</li></ol>
+      <button class="btn green huge mt" data-act="hpstart" data-key="space">▶ Começar as missões · ${Math.round(PREP_SEC / 60)} min</button></div>`;
+  } else if (done) {
+    main = `<div class="panel gmain center"><div class="kicker">🏁 Missões cumpridas</div>
+      <h1 class="title xl">⏰ Tempo!</h1>
+      <ol class="steps big-steps left"><li>No portátil: «🎬 O meu vídeo». Uma lembrança, só para ti.</li><li>Depois: «🎤 Hora do palco». Vê o teu número e o teu tempo.</li><li>Olhos aqui: vamos ao palco.</li></ol>
+      <div class="row center-row mt"><button class="btn gold huge" data-act="hgo" data-arg="stage" data-key="space">🎤 Ao palco!</button><button class="btn ghost" data-act="pplus">+1 min</button></div></div>`;
+  } else {
+    const m = MISSIONS[i], G = GUIDE[i], nx = MISSIONS[i + 1];
+    main = `<div class="panel gmain">
+      <div class="ghead"><span class="gnum">Missão ${i + 1} de ${N}</span><span class="gmin">⏱️ ${mLabel(mDur(i))}</span></div>
+      <div class="gtitle"><span class="gicon">${m.icon}</span><h1 class="title lg">${esc(m.title)}</h1></div>
+      <p class="lead">${esc(G.x)}</p>
+      <div class="kicker">👉 No portátil, agora</div>
+      <ol class="steps big-steps">${G.do.map(t => `<li>${esc(t)}</li>`).join('')}</ol>
+      <div class="glost">😵 <b>Perdido?</b> ${esc(G.lost)}</div>
+      <div class="gcap">🤖 Com o Copilot: <b>${esc(m.cap)}</b>${nx ? ` · A seguir: ${nx.icon} ${esc(nx.title)}` : ' · Última missão!'}</div></div>`;
+  }
+  const side = started ? `<div class="panel center gclockbox">${done ? `<div class="gdone">🏁</div>` : gRing(mmss(S.left))}
+        <div class="gsub">${done ? 'Missões terminadas' : H.pausedAt ? '⏸ Em pausa' : 'Tempo desta missão'}</div>
+        <div class="gtot">Total: <b id="gtot">${mmss(S.tleft)}</b> · fim às <b id="gend">${hhmm(Date.now() + S.tleft * 1000)}</b></div>
+        <div class="row center-row gctl"><button class="btn ghost sm" data-act="mprev" title="Missão anterior">◀</button><button class="btn ghost sm" data-act="ppause">${H.pausedAt ? '▶ Continuar' : '⏸ Pausa'}</button><button class="btn ghost sm" data-act="pplus">+1 min</button><button class="btn ghost sm" data-act="mnext" title="Missão seguinte">▶</button></div></div>` : '';
+  $('#app').innerHTML = hostChrome(`<div class="guide ${started ? '' : 'pre'}">${main}<div class="side">${side}${ladder}${calls}</div></div>`, { pad: true });
   tickPrep(); HTIMER = setInterval(tickPrep, 250);
 }
-let LASTTIP = -1, ENDED = false;
 function tickPrep() {
   if (H.screen !== 'prep') return;
-  const el = prepElapsed(), left = PREP_SEC + H.extra - el;
-  const bt = $('#bt'); if (!bt) return;
-  bt.textContent = mmss(left); bt.classList.toggle('low', !!H.prepStart && left <= 60);
-  const minNow = el / 60 * (16 * 60 / PREP_SEC);
-  const cur = H.prepStart ? PACE.findIndex(p => minNow < p) : 0;
-  MISSIONS.forEach((_, i) => { const r = $('#rg' + i); r.classList.toggle('now', i === cur); r.classList.toggle('past', cur === -1 || i < cur); });
-  const ti = Math.floor(el / 20) % TIPS.length; if (ti !== LASTTIP) { LASTTIP = ti; $('#tip').textContent = TIPS[ti]; }
+  const S = mNow(), N = MISSIONS.length;
+  if (H.prepStart && S.i >= N && !ENDED) { ENDED = true; AU.sfx.gong(); hPrep();
+    overlay(`<div class="panel center bigmsg"><h1 class="title xl">⏰ Tempo!</h1><p class="lead xl">Pousem os ratos. 🖱️</p><p class="big">🎬 No portátil: «O meu vídeo».<br>Depois: olhos no palco.</p><button class="btn gold huge" data-act="hgo" data-arg="stage" data-key="space">🎤 Ao palco!</button></div>`);
+    return; }
+  if (H.prepStart && S.i !== LASTM) {
+    const prev = LASTM;
+    if (S.i < N && prev >= 0 && S.i > prev) { AU.sfx.ding(); toast(`➡️ Missão ${S.i + 1}: ${MISSIONS[S.i].title}`); }
+    return hPrep();
+  }
+  if (H.prepStart && S.i < N) {
+    const n = $('#gcn'); if (n) n.textContent = mmss(S.left);
+    const pr = $('#gcp'); if (pr) pr.style.strokeDashoffset = String(326.7 * (1 - S.left / mDur(S.i)));
+    $('#gc')?.classList.toggle('soon', S.left <= 30);
+    const t = $('#gtot'); if (t) t.textContent = mmss(S.tleft);
+    const e = $('#gend'); if (e) e.textContent = hhmm(Date.now() + S.tleft * 1000);
+  }
   const wall = H.prepStart ? (Date.now() - H.prepStart) / 1000 : -1;
   H.ag.slice(0, H.n).forEach((a, i) => {
-    const at = CALL_BASE + i * CALL_GAP, row = $('#cl' + i), cs = $('#cs' + i);
+    const at = CALL_BASE + i * CALL_GAP, row = $('#cl' + i), cs = $('#cs' + i); if (!row || !cs) return;
     if (wall < 0) { cs.textContent = '—'; return; }
     if (wall < at) { cs.textContent = '⏳ ' + mmss(at - wall); row.className = 'cl'; }
     else if (wall < at + 25) { cs.textContent = '📞 A TOCAR!'; row.className = 'cl ring'; }
     else { cs.textContent = '✔ Já ligou'; row.className = 'cl done'; }
   });
-  if (H.prepStart && left <= 0 && !ENDED) {
-    ENDED = true; AU.sfx.gong();
-    overlay(`<div class="panel center bigmsg"><h1 class="title xl">⏰ Tempo!</h1><p class="lead xl">Pousem os ratos. 🖱️</p><p class="big">📋 Copiem o cartão para o chat do Teams.</p><button class="btn gold huge" data-act="hgo" data-arg="stage" data-key="space">🎤 Ao palco!</button></div>`);
-  }
 }
-ACT.hpstart = () => { H.prepStart = Date.now(); H.pausedAt = null; H.pausedTotal = 0; H.extra = 0; ENDED = false; saveH(); AU.sfx.levelup(); clearInterval(HTIMER); hPrep(); };
-ACT.ppause = () => { if (H.pausedAt) { H.pausedTotal += Date.now() - H.pausedAt; H.pausedAt = null; } else H.pausedAt = Date.now(); saveH(); clearInterval(HTIMER); hPrep(); };
-ACT.pplus = () => { H.extra += 60; ENDED = false; saveH(); toast('⏱️ +1 minuto'); };
+ACT.hpstart = () => { H.prepStart = Date.now(); H.pausedAt = null; H.pausedTotal = 0; H.extra = 0; H.mx = MISSIONS.map(() => 0); H.skip = 0; ENDED = false; LASTM = -1; saveH(); AU.sfx.levelup(); hPrep(); };
+ACT.ppause = () => { if (!H.prepStart) return; if (H.pausedAt) { H.pausedTotal += Date.now() - H.pausedAt; H.pausedAt = null; } else H.pausedAt = Date.now(); saveH(); hPrep(); };
+ACT.pplus = () => {
+  if (!H.prepStart) return; const S = mNow(), k = Math.min(S.i, MISSIONS.length - 1);
+  if (!H.mx) H.mx = MISSIONS.map(() => 0);
+  if (S.i >= MISSIONS.length) H.skip = (H.skip || 0) - Math.max(0, S.el - mEnds()[k]); /* reabre a última missão */
+  H.mx[k] = (H.mx[k] || 0) + 60; ENDED = false; saveH(); toast('⏱️ +1 minuto nesta missão'); hPrep();
+};
+ACT.mjump = k => {
+  k = Math.max(0, Math.min(MISSIONS.length, +k)); if (!H.prepStart) ACT.hpstart();
+  H.skip = (H.skip || 0) + (mStart(k) - mNow().el) + 0.02; ENDED = false; /* +20 ms: nunca cair no fim da missão anterior */ LASTM = k; saveH(); AU.sfx.click(); hPrep();
+};
+ACT.mnext = () => ACT.mjump(Math.min(mNow().i, MISSIONS.length - 1) + 1);
+ACT.mprev = () => ACT.mjump(Math.max(0, Math.min(mNow().i, MISSIONS.length) - 1));
 
 /* ---- palco ---- */
-async function setHostCard(i, file) {
-  try { const d = await shrinkFile(file, 1600, 0.86); CARDS[i] = d; if (!store.set('pi_card_' + i, d)) toast('⚠️ Cartão guardado só nesta sessão. Não feches a página.');
-    toast(`🖼️ Cartão de ${AG_EMO[i]} ${nm(i)} guardado`); AU.sfx.coin(); if (H.screen === 'stage' && ST.phase === 'ready') hStage(); if (H.screen === 'gallery') hGallery();
-  } catch (e) { toast('⚠️ Não consegui ler esta imagem.'); }
-}
 function hostRule(i) { const c = CALLS[CALL_MAP[i]]; return c.hostRule || c.rule; }
 /* o desafio de cada criador, em grande, para a sala perceber o pitch */
 function desafioHTML(i, compact) {
@@ -1579,9 +1743,6 @@ function avgOf(i) {
 }
 const stDur = i => { const a = H.ag[i]; return a.picks.some(x => x == null) ? 45 : brief(a.picks).formato.d; };
 const clockHTML = dur => `<div class="bigclock" id="bclock"><svg viewBox="0 0 120 120"><defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4DADFF"/><stop offset=".5" stop-color="#9543FF"/><stop offset="1" stop-color="#DE4BFF"/></linearGradient></defs><circle cx="60" cy="60" r="52" class="trk"/><circle cx="60" cy="60" r="52" class="prg" id="tprg"/></svg><b id="tnum">${mmss(dur)}</b></div>`;
-const pasteZone = i => `<div class="drop mt" id="hdrop">📋 <b>Falta o cartão.</b> No chat do Teams: botão direito na imagem → «Copiar imagem». Depois:
-  <div class="row center-row" style="margin-top:8px"><button class="btn gold sm" data-act="hpaste" data-arg="${i}">📋 Colar o cartão</button><label class="btn ghost sm">📁 Ficheiro<input type="file" accept="image/*" id="hfile" hidden></label></div>
-  <small class="muted">Sem cartão? Começa na mesma.</small></div>`;
 function votePanel(i) {
   const a = H.ag[i], V = a.votes || {}, s = avgOf(i), c = CALLS[CALL_MAP[i]], last = i >= H.n - 1;
   const rows = H.ag.slice(0, H.n).map((_, k) => k).filter(k => k !== i).map(k => { const v = V[k];
@@ -1598,11 +1759,11 @@ function votePanel(i) {
 }
 function hStage() {
   const i = H.sel, a = H.ag[i]; if (!a.votes) a.votes = {};
-  const list = H.ag.slice(0, H.n).map((x, k) => { const sk = avgOf(k); return `<button class="agb ${k === i ? 'on' : ''}" data-act="selag" data-arg="${k}"><span>${k + 1}. ${AG_EMO[k]} ${esc(nm(k))}</span><em>${sk.cnt ? dec1(sk.total) : (CARDS[k] ? '🖼️' : '')}</em></button>`; }).join('');
+  const list = H.ag.slice(0, H.n).map((x, k) => { const sk = avgOf(k); return `<button class="agb ${k === i ? 'on' : ''}" data-act="selag" data-arg="${k}"><span>${k + 1}. ${AG_EMO[k]} ${esc(nm(k))}</span><em>${sk.cnt ? dec1(sk.total) : ''}</em></button>`; }).join('');
   const ready = !a.picks.some(x => x == null); const b = ready ? brief(a.picks) : null, dur = stDur(i), sv = avgOf(i);
   const sidx = ST.phase === 'ready' ? 0 : ST.phase === 'pitch' ? 1 : 2;
   const steps = `<div class="ststeps">${['📋 Apresentação', '🎤 Pitch', '🗳️ Votos'].map((t, k) => `<span class="${k === sidx ? 'on' : k < sidx ? 'past' : ''}">${t}</span>`).join('<i>›</i>')}</div>`;
-  const card = CARDS[i] ? `<img src="${CARDS[i]}" alt="Cartão de ${esc(nm(i))}">` : `<div class="fallback"><div class="em">${b ? b.prenda.e : '🎁'}</div><div class="sthead">${b ? esc(b.prenda.f) : ''}</div><div class="tag-ai">Produto imaginado com IA</div></div>`;
+  const card = `<div class="fallback"><div class="em">${b ? b.prenda.e : '🎁'}</div><div class="sthead">${b ? esc(b.prenda.f) : ''}</div><div class="tag-ai">Produto imaginado com IA</div></div>`;
   const head = `<div class="sthead"><small class="pnum">Pitch ${i + 1} de ${H.n}</small> ${AG_EMO[i]} ${esc(nm(i))}${hasReal(i) ? ` <small class="alt">${esc(CREATORS[i])}</small>` : ''}</div>`;
   let main = '';
   if (ST.phase === 'pitch') {
@@ -1613,7 +1774,7 @@ function hStage() {
     main = `${steps}<div class="banner center-b ok"><b>🗳️ Votem agora no chat do Teams: só um número, de 1 a 10.</b><span>Em ti não vale, ${esc(nm(i))}. 😇 Carrega no voto de cada pessoa.</span></div>${head}${votePanel(i)}`;
   } else {
     main = `${steps}<div class="banner center-b"><b>🎤 ${esc(nm(i))}, ao palco!</b><span>Começa pela tua persona. Tens ${dur} segundos. Música do teu estilo, cronómetro, 🔔 aos 5 segundos, 🪘 no fim.</span></div>${head}
-      <div class="stgrid show"><div class="center"><div class="cardshow">${card}</div>${CARDS[i] ? '' : pasteZone(i)}</div>${desafioHTML(i, true)}</div>
+      <div class="stgrid show"><div class="center"><div class="cardshow">${card}</div></div>${desafioHTML(i, true)}</div>
       <div class="row center-row mt"><button class="btn green huge" data-act="pitchgo" data-key="space">▶ Começar · ${dur} s</button>
         ${sv.cnt ? `<button class="btn ghost" data-act="hvotes">🗳️ ${dec1(sv.total)} · ver os votos</button>` : ''}</div>`;
   }
@@ -1656,31 +1817,19 @@ ACT.hvotes = () => { stageStop(); ST = { phase: 'vote' }; hStage(); };
 ACT.bonus = () => { const a = H.ag[H.sel]; a.bonus = !a.bonus; saveH(); if (a.bonus) { AU.sfx.coin(); FX.burst(innerWidth / 2, innerHeight * 0.7, 50, 0.6); } hStage(); };
 ACT.replay = () => { stageStop(); ST = { phase: 'ready' }; hStage(); };
 ACT.nextstage = () => { const nx = H.sel + 1; if (nx < H.n) ACT.selag(nx); else hostGo('gallery'); };
-async function clipImage() {
-  try {
-    if (!navigator.clipboard || !navigator.clipboard.read) return null;
-    const items = await navigator.clipboard.read();
-    for (const it of items) { const ty = (it.types || []).find(t => String(t).startsWith('image/')); if (ty) return await it.getType(ty); }
-  } catch (e) { /* sem permissão: fica o Ctrl+V */ }
-  return null;
-}
-ACT.hpaste = async i => { i = +i; const bl = await clipImage(); if (bl) return setHostCard(i, bl); GSEL = i; toast('📋 Copia a imagem no Teams. Depois, aqui: Ctrl+V.'); };
-
 /* ---- galeria ---- */
 function hGallery() {
   $('#app').innerHTML = hostChrome(`<div class="center"><div class="kicker">🖼️ Galeria das prendas impossíveis</div>
-    <h1 class="title md">Qual é a melhor prenda?</h1><p class="lead">Escolham a 👑 Melhor Prenda. Discutam. É Natal, mas há limites.</p>
-    <p class="muted">Cartão em falta? No Teams: botão direito na imagem → «Copiar imagem». Aqui: «📋 Colar».</p></div>
-    <div class="gallery">${H.ag.slice(0, H.n).map((a, i) => `<div class="gcell ${GSEL === i ? 'sel' : ''} ${H.crown === i ? 'crowned' : ''}">
+    <h1 class="title md">Qual é a melhor prenda?</h1><p class="lead">Escolham a 👑 Melhor Prenda. Discutam. É Natal, mas há limites.</p></div>
+    <div class="gallery">${H.ag.slice(0, H.n).map((a, i) => { const b = a.picks.some(x => x == null) ? null : brief(a.picks);
+      return `<div class="gcell ${H.crown === i ? 'crowned' : ''}">
       ${H.crown === i ? '<div class="crown">👑</div>' : ''}
-      ${CARDS[i] ? `<img src="${CARDS[i]}" alt="Cartão ${esc(nm(i))}" data-act="zoom" data-arg="${i}">` : `<div class="ph" data-act="gsel" data-arg="${i}"><span>🎁</span>Clica e cola o cartão</div>`}
-      <h4>${AG_EMO[i]} ${nm(i)}</h4>
-      <div class="row center-row"><button class="btn ghost sm" data-act="gsel" data-arg="${i}">📋 Colar</button><button class="btn ${H.crown === i ? 'gold' : 'ghost'} sm" data-act="crown" data-arg="${i}">👑 Melhor Prenda</button></div>
-    </div>`).join('')}</div>
+      <div class="ptile"><span class="em">${b ? b.prenda.e : '🎁'}</span><b>${b ? esc(b.prenda.f) : 'Ainda sem prenda'}</b>${b ? `<small>⚡ ${esc(poderTxt(b.poder))}</small>` : ''}</div>
+      <h4>${AG_EMO[i]} ${esc(nm(i))}</h4>
+      <div class="row center-row"><button class="btn ${H.crown === i ? 'gold' : 'ghost'} sm" data-act="crown" data-arg="${i}">👑 Melhor Prenda</button></div>
+    </div>`; }).join('')}</div>
     <div class="center mt"><button class="btn gold huge" data-act="hgo" data-arg="results" data-key="space">🏆 Vencedores</button></div>`, { pad: true });
 }
-ACT.gsel = async i => { const bl = await clipImage(); if (bl) { GSEL = null; return setHostCard(+i, bl); } GSEL = +i; hGallery(); toast('📋 Copia a imagem no Teams. Depois, aqui: Ctrl+V.'); };
-ACT.zoom = i => overlay(`<div class="lightbox center"><img src="${CARDS[+i]}" alt=""><div class="mt"><button class="btn ghost" data-act="closeov" data-key="space">✖ Fechar</button></div></div>`);
 ACT.crown = i => { H.crown = H.crown === +i ? null : +i; saveH(); if (H.crown != null) { AU.sfx.fanfare(); FX.burst(innerWidth / 2, innerHeight / 3, 120); } hGallery(); };
 
 /* ---- banda sonora no palco: toca com ▶ Começar, por baixo da voz, com volume ---- */
@@ -1738,7 +1887,7 @@ function winner(ids, S) {
   setTimeout(() => overlay(`<div class="panel winbox"><div class="kicker">🏆 Pitch Impossível do Ano</div>
     <h1 class="title xl">${ids.map(i => AG_EMO[i] + ' ' + nm(i)).join(' & ')}</h1>
     ${w && (w.cnt || w.bonus) ? `<p class="big">🗳️ ${dec1(w.total)} pontos. Quem votou foram vocês.</p>` : ''}
-    ${CARDS[ids[0]] ? `<img src="${CARDS[ids[0]]}" alt="">` : ''}
+    ${(() => { const a = H.ag[ids[0]]; if (!a || a.picks.some(x => x == null)) return ''; const b = brief(a.picks); return `<p class="big">${b.prenda.e} ${esc(b.prenda.f)}</p>`; })()}
     ${crown}
     <p class="big" style="margin-top:2vh">Obrigada! 🎄 Feliz Natal e bom pequeno-almoço!</p>
     <button class="btn ghost" data-act="closeov">✖ Fechar</button></div>`), 1600);
@@ -1971,12 +2120,12 @@ function pBrief() {
           <div class="kicker">👉 O que fazer agora</div>
           <ol class="steps">
             <li>Lê o briefing. Sim, é mesmo isto.</li>
-            <li>Carrega em <b>▶ Começar</b>. O relógio arranca: 16 minutos.</li>
+            <li>Carrega em <b>▶ Começar</b>. O relógio arranca: 25 minutos. Perdido? O ecrã grande mostra a missão de cada momento.</li>
             <li>Segue as 8 missões. Cada uma diz-te o que fazer.</li>
           </ol>
           <div class="row"><button class="btn gold sm" data-act="cpbrief">📋 Copiar briefing</button><button class="btn ghost sm" data-act="dlbrief">⬇ Descarregar imagem</button></div>
         </div>
-        <button class="btn gold huge mt full" data-act="pstart" data-key="space">▶ Começar · 16 minutos</button>
+        <button class="btn gold huge mt full" data-act="pstart" data-key="space">▶ Começar · 25 minutos</button>
       </div>
     </div>
   </div>${gearBtn}`;
@@ -2184,18 +2333,18 @@ function pFinal() {
     <h1 class="title lg">Bom trabalho, ${esc(pname())}!</h1>
     <img class="finalimg mt" id="cardprev" alt="Cartão da campanha" src="">
     <div class="panel mt left">
-      <div class="kicker">👉 Agora, 3 passos. Depois, o portátil descansa.</div>
+      <div class="kicker">👉 Agora, 2 passos. Depois, o portátil descansa.</div>
       <ol class="steps">
-        <li><b>«📋 Copiar cartão»</b> e cola no chat do Teams (Ctrl+V). É o teu cartão no ecrã grande.</li>
         <li><b>«🎬 O meu vídeo»</b>: uma lembrança do teu jogo. Demora ${Math.round(RTOTAL)} segundos.</li>
         <li><b>«🎤 Hora do palco»</b>: como vai ser o teu pitch. E como se vota.</li>
       </ol>
-      <div class="row"><button class="btn gold big" data-act="cpcard">📋 Copiar cartão</button><button class="btn ghost" data-act="dlcard">⬇ Descarregar cartão</button>
+      <p class="muted">O teu cartão (lembrança): fica neste portátil. Não tens de enviar nada.</p>
+      <div class="row"><button class="btn ghost" data-act="dlcard">⬇ Descarregar cartão</button>
         <button class="btn ghost" data-act="dlbrief">⬇ Briefing</button><button class="btn ghost" data-act="dltxt">⬇ Textos (PT + tradução)</button></div>
       <p class="muted">A tradução fica contigo e com o cliente internacional. Não aparece no ecrã grande.</p>
     </div>
     <div class="panel mt left recapcta">
-      <div class="kicker">🎁 Passo 2 · uma lembrança</div>
+      <div class="kicker">🎁 Passo 1 · uma lembrança</div>
       <h2 class="h2">O teu jogo, em vídeo</h2>
       <p class="lead">Um vídeo de ${Math.round(RTOTAL)} segundos com a tua campanha e a música do teu estilo. E um carrossel com as tuas imagens. Uma lembrança do Pitch Impossível. Fica neste portátil.</p>
       <p class="aside">Finalmente, um conteúdo que se edita sozinho.</p>
@@ -2344,7 +2493,7 @@ const SCN = {
     x.globalAlpha = eo(seg(t, 0.8, 0.5)); x.fillStyle = '#ffffff';
     const g = fitText(x, `${D.emo} ${D.name} aceitou o desafio.`, 800, 54, 34, 960, 2); cLines(x, g.lines, 540, Y + 965, g.size * 1.2);
     x.globalAlpha = eo(seg(t, 1.3, 0.5)); x.fillStyle = '#aab2d5'; x.font = `600 38px ${FONT}`;
-    cLines(x, ['Um produto que não existe.', 'Um cliente impossível. 16 minutos.'], 540, Y + 1110, 52);
+    cLines(x, ['Um produto que não existe.', 'Um cliente impossível. 25 minutos.'], 540, Y + 1110, 52);
     x.globalAlpha = 1; void f;
   },
   wheels(x, t, d, L, D) {
@@ -2655,18 +2804,18 @@ document.addEventListener('keydown', e => {
   if (MODE === 'host') {
     if (/^[1-8]$/.test(e.key) && $('.pad')) ACT.pad(+e.key - 1);
     if (e.key === 'f' || e.key === 'F') toggleFS();
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); hostStep(1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); hostStep(-1); }
+    if ((e.key === 'm' || e.key === 'M') && ov.hidden) ACT.hmap();
     if (e.key === 'Escape' && !ov.hidden && !SPINNING) closeOverlay();
   }
 });
 document.addEventListener('change', e => {
   const f = e.target.files && e.target.files[0]; if (!f) return;
   if (e.target.id === 'pfile') setPlayerImg(f);
-  if (e.target.id === 'hfile') setHostCard(H.sel, f);
 });
 function imageTarget(f) {
   if (MODE === 'player' && P.screen === 'missions' && MISSIONS[P.m].image) return setPlayerImg(f);
-  if (MODE === 'host' && H.screen === 'stage') return setHostCard(H.sel, f);
-  if (MODE === 'host' && H.screen === 'gallery') { let i = GSEL; if (i == null) { i = H.ag.slice(0, H.n).findIndex((_, k) => !CARDS[k]); if (i < 0) i = 0; } GSEL = null; return setHostCard(i, f); }
   return null;
 }
 document.addEventListener('paste', e => {
