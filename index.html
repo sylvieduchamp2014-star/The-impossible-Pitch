@@ -589,6 +589,13 @@ h3{font-family:var(--display);font-weight:700;margin:.2em 0 .5em}
 .ptile b{font-size:clamp(.9rem,1.15vw,1.2rem)}
 .ptile small{opacity:.8}
 @media (max-width:1100px){.guide{grid-template-columns:1fr}.gladder{grid-template-columns:1fr}}
+/* v6.1: Galeria = colar os cartões + Começar limpo */
+.galbanner{max-width:1200px;margin:1vh auto 1.4vh}
+.galbanner .cbar{height:10px;border-radius:8px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:10px;width:100%}
+.galbanner .cbar i{display:block;height:100%;background:linear-gradient(90deg,#4DADFF,#9543FF,#DE4BFF);transition:width .4s}
+.ptile.miss{cursor:pointer;border:2px dashed rgba(255,216,107,.55)}
+.ptile.miss small{color:var(--gold);opacity:1;font-weight:700}
+.homeextra{gap:8px;margin-top:10px;flex-wrap:wrap}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 
 .cpi{width:1.25em;height:1.25em;vertical-align:-.28em;display:inline-block;object-fit:contain}
@@ -802,7 +809,7 @@ const GUIDE = [
     do: ['1.º prompt: a persona lê o guião e dá a nota.', '2.º prompt: o Copilot melhora o guião.', 'Põe a nota e cola o guião final, em português.'],
     lost: 'Nota baixa? Ótimo. É para isso que serve o teste.' },
   { x: 'O cliente quer lançar lá fora. As piadas também viajam?',
-    do: ['Escolhe a língua: inglês ou espanhol.', 'Copia o prompt. Cola a tradução no portátil. Fica só para ti.', '«✅ Missão cumprida». Depois: «🎬 O meu vídeo».'],
+    do: ['Escolhe a língua: inglês ou espanhol.', 'Copia o prompt. Cola a tradução no portátil. Fica só para ti.', '«✅ Missão cumprida». Depois: «📋 Copiar cartão» → chat do Teams.'],
     lost: 'Sem tempo? Entrega o que tens. Um pitch imperfeito é melhor do que nenhum.' }
 ];
 
@@ -829,7 +836,7 @@ const HELP = [
   ['📞 Perdi a chamada!', 'Calma. Carrega em «📞 Ligar de volta», em cima. O cliente atende sempre. Infelizmente.'],
   ['🖼️ O Copilot não faz a imagem.', 'Tenta outra vez, com menos palavras. Se não der: «Continuar com um emoji 🎁». Também conta.'],
   ['⏰ Acabou o tempo.', 'Vai à última missão, cola o que tens e entrega. Um pitch imperfeito é melhor do que nenhum.'],
-  ['✅ Como entrego?', 'Na última missão: «✅ Missão cumprida». O jogo guarda tudo. Não tens de enviar nada.'],
+  ['📋 Como entrego?', 'No fim: «📋 Copiar cartão». No chat do Teams: Ctrl+V e Enter. O teu cartão vai para a Galeria.'],
   ['😵 Estou perdido.', 'Olha para o ecrã grande: mostra a missão de agora e o que fazer.'],
   ['🗳️ Como voto?', 'Depois de cada pitch, escreve no chat do Teams só um número, de 1 a 10. Em ti não vale.'],
   ['🎵 E a música?', 'Toca no ecrã grande quando o teu pitch começa. É a música do teu estilo. Queres ouvir antes? No fim das missões: «🎧 Ouvir a minha música».'],
@@ -1079,7 +1086,7 @@ const store = {
 };
 
 /* versão 5: limpa o progresso guardado pelas versões anteriores (agora são 4 rodas) */
-if (store.get('pi_ver') !== 5) { ['pi_mode', 'pi_host', 'pi_player', 'pi_img'].forEach(store.del); for (let i = 0; i < 6; i++) store.del('pi_card_' + i); store.set('pi_ver', 5); }
+if (store.get('pi_ver') !== 6) { ['pi_mode', 'pi_host', 'pi_player', 'pi_img'].forEach(store.del); for (let i = 0; i < 6; i++) store.del('pi_card_' + i); store.set('pi_ver', 6); }
 
 /* ---------- utilidades partilhadas ---------- */
 /* 4 rodas: prenda, poder, formato, estilo. O público descobre-se com o Copilot (missão 2). */
@@ -1311,7 +1318,7 @@ function homeRender() {
         <button class="mode" data-act="mode" data-arg="player"><span class="mi">💻</span><b>Vou jogar</b><small>Para os criadores. Começa aqui.</small></button>
         <button class="mode alt" data-act="mode" data-arg="host"><span class="mi">📺</span><b>Ecrã grande</b><small>Para a anfitriã: rodas, palco e votos.</small></button>
       </div>
-      <button class="btn ghost sm" data-act="soundtest">🔊 Testar o som</button>
+      <div class="row homeextra"><button class="btn ghost sm" data-act="soundtest">🔊 Testar o som</button><button class="btn ghost sm" data-act="restart">🧹 Começar limpo</button></div>
     </div></div>`;
   idleWheel($('#hw'));
 }
@@ -1331,17 +1338,18 @@ ACT.home = () => {
     <div class="col homecol">
       <button class="btn gold big" data-act="gohome" data-key="space">🏠 Ir para o ecrã inicial</button>
       <button class="btn green" data-act="closeov">▶ Afinal, continuar</button>
-      <button class="btn ghost sm" data-act="restart">🔄 Recomeçar do zero</button>
+      <button class="btn ghost sm" data-act="restart">🧹 Começar limpo</button>
     </div></div>`);
 };
 ACT.gear = () => ACT.home();
 ACT.restart = () => overlay(`<div class="panel center homebox" style="max-width:560px">
-    <div class="tutemo">🔄</div>
-    <h2 class="h2">Recomeçar do zero?</h2>
-    <p class="lead">Apaga tudo o que foi feito neste aparelho: código, missões, imagens e vídeo. Não há volta. Nem com o Copilot.</p>
+    <div class="tutemo">🧹</div>
+    <h2 class="h2">Começar limpo?</h2>
+    <p class="lead">Apaga todos os ensaios feitos neste aparelho: rodas, missões, relógio, cartões, votos, imagens e vídeo. O jogo volta ao primeiro ecrã, como novo.</p>
+    <p class="aside">Não há volta. Nem com o Copilot.</p>
     <div class="row center-row">
-      <button class="btn danger" data-act="wipeyes">🗑️ Sim, apagar tudo</button>
-      <button class="btn green" data-act="home">◀ Não, voltar</button>
+      <button class="btn danger" data-act="wipeyes">🧹 Sim, apagar tudo</button>
+      <button class="btn green" data-act="closeov">◀ Não, voltar</button>
     </div></div>`);
 function leaveScreens() {
   closeOverlay();
@@ -1356,6 +1364,7 @@ ACT.gohome = () => { leaveScreens(); MODE = null; store.del('pi_mode'); history.
 ACT.wipeyes = () => {
   leaveScreens();
   ['pi_mode', 'pi_host', 'pi_player', 'pi_img'].forEach(store.del); for (let i = 0; i < 6; i++) store.del('pi_card_' + i);
+  try { Object.keys(localStorage).filter(k => k.startsWith('pi_') && k !== 'pi_ver').forEach(k => localStorage.removeItem(k)); } catch (e) { /* nada */ }
   location.href = location.pathname + location.search;
 };
 ACT.closeov = () => closeOverlay();
@@ -1368,18 +1377,22 @@ ACT.wipe = () => {
 
 /* ================= ANFITRIÃ (ecrã grande) ================= */
 let H = store.get('pi_host');
-function newHost() { return { screen: 'setup', n: 6, names: ['', '', '', '', '', ''], ag: Array.from({ length: 6 }, () => ({ picks: noPicks(), score: null, bonus: false })), cur: 0, prepStart: null, pausedAt: null, pausedTotal: 0, extra: 0, mx: [0, 0, 0, 0, 0, 0, 0, 0], skip: 0, gameStart: null, sel: 0, crown: null, ln: 0 }; }
+function newHost() { return { screen: 'setup', n: 6, names: ['', '', '', '', '', ''], ag: Array.from({ length: 6 }, () => ({ picks: noPicks(), score: null, bonus: false })), cur: 0, prepStart: null, pausedAt: null, pausedTotal: 0, extra: 0, mx: [0, 0, 0, 0, 0, 0, 0, 0], skip: 0, gameStart: null, galDone: false, sel: 0, crown: null, ln: 0 }; }
 if (!H || !H.ag) H = newHost();
 if (!H.names) H.names = ['', '', '', '', '', ''];
 /* nome no ecrã grande: o nome verdadeiro (se a anfitriã o escreveu) ou o alter ego de Natal */
 const nm = i => (H.names && String(H.names[i] || '').trim()) || CREATORS[i];
+/* v6.1: os cartões dos criadores, colados do chat do Teams na Galeria */
+const CARDS = {};
+for (let i = 0; i < 6; i++) { const c = store.get('pi_card_' + i); if (c) CARDS[i] = c; }
 const saveH = () => store.set('pi_host', H);
 const HW = { rot: 0 };
 let CLAP = null, SPINNING = false, HTIMER = null, ST = { phase: 'ready' }, GSEL = null, MUS = null;
 const SPIN_QUIPS = ['4 rodas. 4 surpresas. Zero devoluções.', 'Agora o superpoder. E o defeito. Há sempre um defeito.', 'Agora o formato. E o relógio.', 'Por fim, o estilo. Com banda sonora.'];
 
 const HSTEPS = [['setup', '⚙️ Preparar'], ['title', '🎄 Abertura'], ['intro', '📩 Regras'], ['spin', '🎰 Rodas'], ['mural', '🧩 Mural'], ['prep', '⏱️ Missões'], ['stage', '🎤 Palco'], ['gallery', '🖼️ Galeria'], ['results', '🏆 Vencedores']];
-function hostGo(s) { if (MUS) { MUS.stop(); MUS = null; } clearInterval(HTIMER); HTIMER = null; clearTimeout(CLAP); closeOverlay(); $('.ptimer')?.remove(); $('.stamp')?.remove(); if (s === 'stage') ST = { phase: 'ready' }; if (s !== 'setup' && !H.gameStart) H.gameStart = Date.now(); H.screen = s; saveH(); hostRender(); scrollTo(0, 0); }
+function hostGo(s) { if (MUS) { MUS.stop(); MUS = null; } clearInterval(HTIMER); HTIMER = null; clearTimeout(CLAP); closeOverlay(); $('.ptimer')?.remove(); $('.stamp')?.remove(); if (s === 'results' && !H.galDone) { s = 'gallery'; toast('🖼️ Primeiro: a Galeria. Cola os cartões.'); }
+  if (s === 'stage') ST = { phase: 'ready' }; if (s !== 'setup' && !H.gameStart) H.gameStart = Date.now(); H.screen = s; saveH(); hostRender(); scrollTo(0, 0); }
 ACT.hgo = s => hostGo(s);
 /* v5.4: navegação livre da anfitriã: ◀ ▶ na barra, 🧭 Mapa, teclas ← → (e PageUp/PageDown do comando). Nada se perde. */
 const hIdx = () => Math.max(0, HSTEPS.findIndex(([k]) => k === H.screen));
@@ -1464,8 +1477,9 @@ function hSetup() {
         <h3>✅ Antes de começar</h3>
         <ul class="checks">
           <li>Teams: partilha este ecrã com <b>«Incluir som do computador»</b>.</li>
-          <li>Chat do Teams à vista: é lá que chegam os votos.</li>
-          <li>Não tens de colar nada: o ecrã grande guia a sala, missão a missão, com relógio.</li>
+          <li>Chat do Teams à vista: é lá que chegam os cartões e os votos.</li>
+          <li>O ecrã grande guia a sala, missão a missão, com relógio.</li>
+          <li>Ensaiaste antes? <b>🧹 Começar limpo</b> apaga tudo neste computador. Faz o mesmo nos portáteis dos ensaios (🏠 Início → 🧹 Começar limpo).</li>
           <li>Portáteis: abrir o jogo → <b>«Vou jogar»</b>. O tutorial explica o resto.</li>
           <li>Portáteis: Copilot aberto, som no máximo, no chat do Teams (sem áudio da reunião).</li>
           <li>Tecla <b>Espaço</b> = botão principal · <b>1–8</b> = sons · <b>F</b> = ecrã inteiro.</li>
@@ -1481,11 +1495,12 @@ function hSetup() {
           <li><b>Fim das missões:</b> «Façam o vosso vídeo. Depois: olhos no palco.»</li>
           <li><b>Palco:</b> «${esc(nm(0))}, ao palco! Começa pela tua persona.» Carrega em <b>▶ Começar</b>: música + cronómetro. 🔔 = faltam 5 s. 🪘 = fim.</li>
           <li><b>Depois de cada pitch:</b> «Votem no chat do Teams: só um número, de 1 a 10.» Regista os votos no ecrã.</li>
+          <li><b>🖼️ Galeria (tu):</b> no chat do Teams, botão direito no cartão → «Copiar imagem». No ecrã: «📋 Colar» na pessoa certa. Depois: 👑 Melhor Prenda.</li>
           <li><b>Fim:</b> «E o prémio vai para…» Depois: «Obrigada! Feliz Natal!»</li>
         </ol>
         <div class="row mt">
           <button class="btn gold big" data-act="hgo" data-arg="title" data-key="space">🎄 Ecrã de entrada</button>
-          <button class="btn ghost" data-act="hreset">🗑️ Novo jogo</button>
+          <button class="btn ghost" data-act="restart">🧹 Começar limpo</button>
         </div>
       </div>
     </div></div>`);
@@ -1663,7 +1678,7 @@ function hPrep() {
   } else if (done) {
     main = `<div class="panel gmain center"><div class="kicker">🏁 Missões cumpridas</div>
       <h1 class="title xl">⏰ Tempo!</h1>
-      <ol class="steps big-steps left"><li>No portátil: «🎬 O meu vídeo». Uma lembrança, só para ti.</li><li>Depois: «🎤 Hora do palco». Vê o teu número e o teu tempo.</li><li>Olhos aqui: vamos ao palco.</li></ol>
+      <ol class="steps big-steps left"><li>No portátil: «📋 Copiar cartão». No chat do Teams: Ctrl+V e Enter.</li><li>Depois: «🎬 O meu vídeo». Uma lembrança, só para ti.</li><li>Depois: «🎤 Hora do palco». Vê o teu número e o teu tempo.</li></ol>
       <div class="row center-row mt"><button class="btn gold huge" data-act="hgo" data-arg="stage" data-key="space">🎤 Ao palco!</button><button class="btn ghost" data-act="pplus">+1 min</button></div></div>`;
   } else {
     const m = MISSIONS[i], G = GUIDE[i], nx = MISSIONS[i + 1];
@@ -1687,7 +1702,7 @@ function tickPrep() {
   if (H.screen !== 'prep') return;
   const S = mNow(), N = MISSIONS.length;
   if (H.prepStart && S.i >= N && !ENDED) { ENDED = true; AU.sfx.gong(); hPrep();
-    overlay(`<div class="panel center bigmsg"><h1 class="title xl">⏰ Tempo!</h1><p class="lead xl">Pousem os ratos. 🖱️</p><p class="big">🎬 No portátil: «O meu vídeo».<br>Depois: olhos no palco.</p><button class="btn gold huge" data-act="hgo" data-arg="stage" data-key="space">🎤 Ao palco!</button></div>`);
+    overlay(`<div class="panel center bigmsg"><h1 class="title xl">⏰ Tempo!</h1><p class="lead xl">Pousem os ratos. 🖱️</p><p class="big">📋 Copiem o cartão para o chat do Teams.<br>🎬 Depois: o vosso vídeo.</p><button class="btn gold huge" data-act="hgo" data-arg="stage" data-key="space">🎤 Ao palco!</button></div>`);
     return; }
   if (H.prepStart && S.i !== LASTM) {
     const prev = LASTM;
@@ -1753,7 +1768,7 @@ function votePanel(i) {
       <div class="vavg"><small>Média dos votos</small><b>${s.cnt ? dec1(s.avg) : '–'}</b><small>${s.cnt} de ${H.n - 1} votos${a.bonus ? ' · ⭐ +1' : ''}</small></div>
       <div class="vstar"><small>${c.icon || '📞'} O cliente pediu ao telefone:</small><b>${esc(hostRule(i))}</b>
         <button class="btn ${a.bonus ? 'gold' : 'ghost'} big" data-act="bonus">⭐ Cumpriu? +1 ponto</button></div>
-      <button class="btn green huge" data-act="nextstage" data-key="space">${last ? '🖼️ Guardar · Galeria ▶' : '✔ Guardar · Próximo pitch ▶'}</button>
+      <button class="btn green huge" data-act="nextstage" data-key="space">${last ? '🖼️ Guardar · Galeria: colar os cartões ▶' : '✔ Guardar · Próximo pitch ▶'}</button>
       <button class="btn ghost sm" data-act="replay">↺ Repetir este pitch</button>
     </div></div>`;
 }
@@ -1819,17 +1834,43 @@ ACT.replay = () => { stageStop(); ST = { phase: 'ready' }; hStage(); };
 ACT.nextstage = () => { const nx = H.sel + 1; if (nx < H.n) ACT.selag(nx); else hostGo('gallery'); };
 /* ---- galeria ---- */
 function hGallery() {
+  const n = H.n, got = H.ag.slice(0, n).filter((_, k) => CARDS[k]).length, all = got >= n;
   $('#app').innerHTML = hostChrome(`<div class="center"><div class="kicker">🖼️ Galeria das prendas impossíveis</div>
-    <h1 class="title md">Qual é a melhor prenda?</h1><p class="lead">Escolham a 👑 Melhor Prenda. Discutam. É Natal, mas há limites.</p></div>
-    <div class="gallery">${H.ag.slice(0, H.n).map((a, i) => { const b = a.picks.some(x => x == null) ? null : brief(a.picks);
-      return `<div class="gcell ${H.crown === i ? 'crowned' : ''}">
+    <h1 class="title md">Qual é a melhor prenda?</h1></div>
+    <div class="banner center-b galbanner ${all ? 'ok' : ''}">${all ? '<b>✔ Todos os cartões estão aqui.</b><span>Agora escolham a 👑 Melhor Prenda. Discutam. É Natal, mas há limites.</span>'
+      : `<b>📋 Tu, agora: cola os cartões · ${got} de ${n}</b><span>No chat do Teams: botão direito no cartão → «Copiar imagem». Aqui: «📋 Colar» na pessoa certa. Ou Ctrl+V.</span>`}
+      <div class="cbar"><i style="width:${Math.round(got / n * 100)}%"></i></div></div>
+    <div class="gallery">${H.ag.slice(0, n).map((a, i) => { const b = a.picks.some(x => x == null) ? null : brief(a.picks);
+      return `<div class="gcell ${GSEL === i ? 'sel' : ''} ${H.crown === i ? 'crowned' : ''}">
       ${H.crown === i ? '<div class="crown">👑</div>' : ''}
-      <div class="ptile"><span class="em">${b ? b.prenda.e : '🎁'}</span><b>${b ? esc(b.prenda.f) : 'Ainda sem prenda'}</b>${b ? `<small>⚡ ${esc(poderTxt(b.poder))}</small>` : ''}</div>
+      ${CARDS[i] ? `<img src="${CARDS[i]}" alt="Cartão de ${esc(nm(i))}" data-act="zoom" data-arg="${i}">`
+        : `<div class="ptile miss" data-act="gsel" data-arg="${i}"><span class="em">${b ? b.prenda.e : '🎁'}</span><b>${b ? esc(b.prenda.f) : 'Ainda sem prenda'}</b><small>📋 Falta o cartão: clica e cola</small></div>`}
       <h4>${AG_EMO[i]} ${esc(nm(i))}</h4>
-      <div class="row center-row"><button class="btn ${H.crown === i ? 'gold' : 'ghost'} sm" data-act="crown" data-arg="${i}">👑 Melhor Prenda</button></div>
+      <div class="row center-row"><button class="btn ${CARDS[i] ? 'ghost' : 'gold'} sm" data-act="gsel" data-arg="${i}">${CARDS[i] ? '↺ Trocar' : '📋 Colar'}</button><button class="btn ${H.crown === i ? 'gold' : 'ghost'} sm" data-act="crown" data-arg="${i}">👑 Melhor Prenda</button></div>
     </div>`; }).join('')}</div>
-    <div class="center mt"><button class="btn gold huge" data-act="hgo" data-arg="results" data-key="space">🏆 Vencedores</button></div>`, { pad: true });
+    <div class="center mt"><button class="btn ${all ? 'gold' : 'ghost'} huge" data-act="galdone" data-key="space">🏆 Vencedores ▶${all ? '' : ` · ${got} de ${n} cartões`}</button></div>`, { pad: true });
 }
+async function setHostCard(i, file) {
+  try { const d = await shrinkFile(file, 1600, 0.86); CARDS[i] = d; if (!store.set('pi_card_' + i, d)) toast('⚠️ Cartão guardado só nesta sessão. Não feches a página.');
+    GSEL = null; toast(`🖼️ Cartão de ${AG_EMO[i]} ${nm(i)} guardado`); AU.sfx.coin();
+    if (H.screen === 'gallery') { hGallery(); if (H.ag.slice(0, H.n).every((_, k) => CARDS[k])) { AU.sfx.fanfare(); FX.burst(innerWidth / 2, innerHeight / 3, 120); } }
+  } catch (e) { toast('⚠️ Não consegui ler esta imagem.'); }
+}
+async function clipImage() {
+  try {
+    if (!navigator.clipboard || !navigator.clipboard.read) return null;
+    const items = await navigator.clipboard.read();
+    for (const it of items) { const ty = (it.types || []).find(t => String(t).startsWith('image/')); if (ty) return await it.getType(ty); }
+  } catch (e) { /* sem permissão: fica o Ctrl+V */ }
+  return null;
+}
+ACT.gsel = async i => { i = +i; const bl = await clipImage(); if (bl) return setHostCard(i, bl); GSEL = i; hGallery(); toast('📋 Copia a imagem no Teams. Depois, aqui: Ctrl+V.'); };
+ACT.zoom = i => overlay(`<div class="lightbox center"><img src="${CARDS[+i]}" alt=""><div class="mt"><button class="btn ghost" data-act="closeov" data-key="space">✖ Fechar</button></div></div>`);
+ACT.galdone = () => {
+  const miss = H.ag.slice(0, H.n).filter((_, k) => !CARDS[k]).length;
+  if (miss && !confirm(`Faltam ${miss} cartões. Ir para os vencedores na mesma?`)) return;
+  H.galDone = true; saveH(); hostGo('results');
+};
 ACT.crown = i => { H.crown = H.crown === +i ? null : +i; saveH(); if (H.crown != null) { AU.sfx.fanfare(); FX.burst(innerWidth / 2, innerHeight / 3, 120); } hGallery(); };
 
 /* ---- banda sonora no palco: toca com ▶ Começar, por baixo da voz, com volume ---- */
@@ -1887,7 +1928,7 @@ function winner(ids, S) {
   setTimeout(() => overlay(`<div class="panel winbox"><div class="kicker">🏆 Pitch Impossível do Ano</div>
     <h1 class="title xl">${ids.map(i => AG_EMO[i] + ' ' + nm(i)).join(' & ')}</h1>
     ${w && (w.cnt || w.bonus) ? `<p class="big">🗳️ ${dec1(w.total)} pontos. Quem votou foram vocês.</p>` : ''}
-    ${(() => { const a = H.ag[ids[0]]; if (!a || a.picks.some(x => x == null)) return ''; const b = brief(a.picks); return `<p class="big">${b.prenda.e} ${esc(b.prenda.f)}</p>`; })()}
+    ${CARDS[ids[0]] ? `<img src="${CARDS[ids[0]]}" alt="">` : (() => { const a = H.ag[ids[0]]; if (!a || a.picks.some(x => x == null)) return ''; const b = brief(a.picks); return `<p class="big">${b.prenda.e} ${esc(b.prenda.f)}</p>`; })()}
     ${crown}
     <p class="big" style="margin-top:2vh">Obrigada! 🎄 Feliz Natal e bom pequeno-almoço!</p>
     <button class="btn ghost" data-act="closeov">✖ Fechar</button></div>`), 1600);
@@ -2333,18 +2374,18 @@ function pFinal() {
     <h1 class="title lg">Bom trabalho, ${esc(pname())}!</h1>
     <img class="finalimg mt" id="cardprev" alt="Cartão da campanha" src="">
     <div class="panel mt left">
-      <div class="kicker">👉 Agora, 2 passos. Depois, o portátil descansa.</div>
+      <div class="kicker">👉 Agora, 3 passos. Depois, o portátil descansa.</div>
       <ol class="steps">
+        <li><b>«📋 Copiar cartão»</b> e cola no chat do Teams (Ctrl+V e Enter). Vai para a Galeria, no fim.</li>
         <li><b>«🎬 O meu vídeo»</b>: uma lembrança do teu jogo. Demora ${Math.round(RTOTAL)} segundos.</li>
         <li><b>«🎤 Hora do palco»</b>: como vai ser o teu pitch. E como se vota.</li>
       </ol>
-      <p class="muted">O teu cartão (lembrança): fica neste portátil. Não tens de enviar nada.</p>
-      <div class="row"><button class="btn ghost" data-act="dlcard">⬇ Descarregar cartão</button>
+      <div class="row"><button class="btn gold big" data-act="cpcard">📋 Copiar cartão</button><button class="btn ghost" data-act="dlcard">⬇ Descarregar cartão</button>
         <button class="btn ghost" data-act="dlbrief">⬇ Briefing</button><button class="btn ghost" data-act="dltxt">⬇ Textos (PT + tradução)</button></div>
       <p class="muted">A tradução fica contigo e com o cliente internacional. Não aparece no ecrã grande.</p>
     </div>
     <div class="panel mt left recapcta">
-      <div class="kicker">🎁 Passo 1 · uma lembrança</div>
+      <div class="kicker">🎁 Passo 2 · uma lembrança</div>
       <h2 class="h2">O teu jogo, em vídeo</h2>
       <p class="lead">Um vídeo de ${Math.round(RTOTAL)} segundos com a tua campanha e a música do teu estilo. E um carrossel com as tuas imagens. Uma lembrança do Pitch Impossível. Fica neste portátil.</p>
       <p class="aside">Finalmente, um conteúdo que se edita sozinho.</p>
@@ -2816,6 +2857,7 @@ document.addEventListener('change', e => {
 });
 function imageTarget(f) {
   if (MODE === 'player' && P.screen === 'missions' && MISSIONS[P.m].image) return setPlayerImg(f);
+  if (MODE === 'host' && H.screen === 'gallery') { let i = GSEL; if (i == null) { i = H.ag.slice(0, H.n).findIndex((_, k) => !CARDS[k]); if (i < 0) i = 0; } return setHostCard(i, f); }
   return null;
 }
 document.addEventListener('paste', e => {
