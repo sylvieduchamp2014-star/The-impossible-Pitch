@@ -476,6 +476,64 @@ h3{font-family:var(--display);font-weight:700;margin:.2em 0 .5em}
 .hostscr~.homebtn{opacity:.6}
 .homecol{display:flex;flex-direction:column;gap:10px;align-items:stretch;max-width:360px;margin:14px auto 0}
 .pwrap{padding-bottom:64px}
+/* v5.2: voto secreto, urna e banda sonora no palco */
+.vlist{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.vrow{background:var(--glass);border:1px solid var(--stroke);border-radius:18px;padding:12px 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.vrow.done{border-color:rgba(174,224,47,.55);background:rgba(174,224,47,.07)}
+.vrow.me{opacity:.6;border-style:dashed}
+.vwho{display:flex;align-items:center;gap:10px;min-width:230px;flex:1 1 230px}
+.vwho small{display:block;color:var(--soft);font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.ve{font-size:1.9rem}
+.vsel{margin-left:auto;font-weight:900;font-size:1.4rem;color:var(--lime);min-width:2ch;text-align:center}
+.vme{margin:0;color:var(--soft)}
+.vbtns{display:grid;grid-template-columns:repeat(11,minmax(32px,1fr));gap:5px;flex:2 1 420px;max-width:580px}
+.vb{appearance:none;border:1px solid var(--stroke);background:rgba(255,255,255,.07);color:#fff;font:800 1rem/1 inherit;border-radius:10px;padding:.55em 0;cursor:pointer;min-height:40px;transition:transform .1s,background .15s}
+.vb:hover{background:rgba(255,255,255,.16)}
+.vb.on{background:var(--cp2);border-color:transparent;box-shadow:0 6px 16px rgba(149,67,255,.45);transform:scale(1.07)}
+.vb.no.on{background:#5a5f7d}
+@media (max-width:640px){.vbtns{grid-template-columns:repeat(6,1fr)}}
+.vfoot{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:16px;padding:12px;border-radius:18px;background:rgba(10,10,35,.6);border:1px solid var(--stroke)}
+.vcode{font:900 clamp(2.4rem,9vw,4.8rem)/1.1 ui-monospace,Consolas,monospace;letter-spacing:.12em;margin:18px auto 6px;padding:.3em .6em;border-radius:22px;background:rgba(255,255,255,.08);border:2px solid rgba(197,184,255,.55);display:inline-block;box-shadow:0 0 40px rgba(149,67,255,.35)}
+.votecta{border-color:rgba(77,173,255,.5)}
+.urnbox{max-width:760px;margin:18px auto 0}
+.urnbox textarea{width:100%;font:700 1.5rem ui-monospace,Consolas,monospace;letter-spacing:.08em;resize:vertical}
+.ballots{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;max-width:1100px;margin:18px auto 0}
+.ballot{position:relative;text-align:center;padding:14px 10px;border-radius:18px;background:var(--glass);border:1px dashed var(--stroke)}
+.ballot .be{display:block;font-size:2.2rem}
+.ballot b{display:block;margin:4px 0}
+.ballot em{font-style:normal;color:var(--soft);font-weight:700}
+.ballot.in{border:1px solid rgba(174,224,47,.75);background:rgba(174,224,47,.1)}
+.ballot.in em{color:var(--lime)}
+.ballot .linkish{position:absolute;top:6px;right:8px}
+.ballot.pop{animation:balpop .6s ease}
+@keyframes balpop{0%{transform:scale(.6) translateY(-30px);opacity:.2}60%{transform:scale(1.08)}100%{transform:none;opacity:1}}
+.rname small{display:block;font-size:.72rem;font-weight:700;opacity:.75;margin-top:2px}
+.muspill{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:8px auto;padding:6px 8px 6px 16px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--stroke);width:fit-content;font-weight:650}
+.sthead .pnum,.sthead .alt{font-size:.5em;opacity:.75;font-weight:700;vertical-align:middle}
+/* v5.3: palco com cronómetro grande e registo de votos */
+.stgrid.pitch{grid-template-columns:minmax(0,1.1fr) auto minmax(0,1fr);align-items:center}
+.stgrid.pitch .cardshow{justify-self:center}
+.stgrid.pitch .cardshow img{max-height:52vh}
+.stgrid.pitch .cardshow .fallback{width:auto}
+.bigclock{position:relative;width:min(40vh,28vw);height:min(40vh,28vw);margin:0 auto}
+.bigclock svg{width:100%;height:100%;transform:rotate(-90deg)}
+.bigclock circle{fill:rgba(10,10,35,.78);stroke-width:9}
+.bigclock .trk{stroke:rgba(255,255,255,.14)}
+.bigclock .prg{fill:none;stroke:url(#tg);stroke-linecap:round;stroke-dasharray:326.7;transition:stroke-dashoffset .25s linear}
+.bigclock b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:min(10vh,7vw);font-weight:900;font-variant-numeric:tabular-nums}
+.bigclock.low .prg{stroke:var(--red)}
+.bigclock.low b{color:#ff8fa3;animation:clockpulse .5s ease-in-out infinite alternate}
+@keyframes clockpulse{to{transform:scale(1.08)}}
+.hvote{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);gap:2vw;align-items:start;text-align:left;max-width:1500px;margin:1.2vh auto 0}
+.hvote .vlist{margin-top:0}
+.vside{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.vavg{text-align:center;padding:14px;border-radius:22px;background:var(--glass);border:1px solid var(--stroke)}
+.vavg small{display:block;color:var(--soft);font-weight:700}
+.vavg b{display:block;font-family:var(--display);font-size:min(11vh,6.5rem);font-weight:900;line-height:1.05;background:var(--cp2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vstar{padding:12px 16px;border-radius:18px;background:rgba(255,216,107,.08);border:1px solid rgba(255,216,107,.45);display:flex;flex-direction:column;gap:8px}
+.vstar small{color:var(--soft);font-weight:700}
+.aglist .agb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:1100px){.hvote,.stgrid.pitch{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 
 .cpi{width:1.25em;height:1.25em;vertical-align:-.28em;display:inline-block;object-fit:contain}
@@ -507,7 +565,7 @@ const WHEELS = [
     { s: 'Estacionamento portátil', f: 'Um lugar de estacionamento portátil', e: '🅿️' },
     { s: 'Luzes desembaraçadas', f: 'Um rolo de luzes de Natal que já vem desembaraçado', e: '✨' },
     { s: 'Pantufas aquecidas', f: 'Umas pantufas com aquecimento central', e: '🥿' },
-    { s: 'Coça-costas zen', f: 'Um coça-costas que sussurra frases de autoajuda', e: '🪶' },
+    { s: 'Coçador de costas zen', f: 'Um coçador de costas que sussurra frases de autoajuda', e: '🪶' },
     { s: 'Galo Bluetooth', f: 'Um galo de Barcelos com Bluetooth', e: '🐓' },
     { s: 'Bacalhau de estimação', f: 'Um bacalhau de estimação, com trela', e: '🐟' }
   ]},
@@ -545,7 +603,7 @@ const WHEELS = [
 
 /* Pares que nunca saem juntos: [roda, fatia] com [roda, fatia] */
 const EXCL = [
-  [[0, 5], [3, 1]]    // coça-costas de autoajuda + guru de autoajuda
+  [[0, 5], [3, 1]]    // coçador de costas de autoajuda + guru de autoajuda
 ];
 
 /* Chamadas do cliente (voz criada com IA). A chamada 1 escolhe Madrid ou Londres ao acaso. */
@@ -594,8 +652,8 @@ const TUTORIAL = [
   { e: '📩', t: 'O cliente quer uma campanha de Natal.', x: 'O produto dele não existe. Vais vendê-lo na mesma. Ao vivo.', a: 'Nada de novo: já fizeste unboxings piores.' },
   { e: '🎡', t: 'A Roda da Fortuna decide tudo.', x: 'No ecrã grande, 4 rodas escolhem a prenda, o superpoder (com defeito), o formato e o estilo. Para quem é? Isso descobres tu, com o Copilot.', a: 'No fim aparece o teu código da sorte. Não há trocas nem devoluções.' },
   { e: '🤖', t: 'O Copilot é o teu estagiário.', x: 'Tens 8 missões. Em cada uma: copias o prompt (o teu pedido ao Copilot), colas no Copilot, escolhes o melhor e trazes para aqui.', a: 'Ele é rápido. Tu és o chefe. E o chefe confirma as fontes.' },
-  { e: '📞', t: 'Atenção: o cliente vai ligar.', x: 'A meio do trabalho, o teu portátil toca. Atende! O cliente vai mudar uma coisa. Põe o novo pedido no pitch.', a: 'Se cumprires, ganhas ⭐ +10. Clientes…' },
-  { e: '🎤', t: 'No fim: palco!', x: 'Apresentas a campanha ao vivo, em português, em 30 a 60 segundos. Começas por dizer quem é a tua persona. A sala aplaude. O aplausómetro decide quem ganha.', a: 'Exagera. O júri é de Natal, não de Cannes.' },
+  { e: '📞', t: 'Atenção: o cliente vai ligar.', x: 'A meio do trabalho, o teu portátil toca. Atende! O cliente vai mudar uma coisa. Põe o novo pedido no pitch.', a: 'Cumpre o pedido no palco: vale um ⭐ ponto extra.' },
+  { e: '🎤', t: 'No fim: palco!', x: 'Apresentas a campanha ao vivo, em português, em 30 a 60 segundos. Começas por dizer quem é a tua persona. Depois de cada pitch, todos votam no chat do Teams: um número de 1 a 10.', a: 'Em ti não podes votar. O júri é de Natal, não de Cannes.' },
   { e: '🏷️', t: 'Regras da casa.', list: ['As pessoas são inventadas. Nada de caras reais.', 'Confirma as fontes: o Copilot também se engana.', 'Usaste IA? Diz que é IA.', 'Diverte-te. É obrigatório.'] },
   { e: '💻', t: 'Prepara o portátil.', list: ['Abre o Copilot noutra janela.', 'Põe as duas janelas lado a lado: tecla ⊞ + ← e tecla ⊞ + →.', 'Som no máximo. O cliente vai ligar.'], btn: 'soundtest' }
 ];
@@ -606,8 +664,8 @@ const ROOM_INTRO = [
   { e: '📩', t: 'O cliente quer uma campanha de Natal.', x: 'O produto não existe.', a: 'Vão vendê-lo na mesma.' },
   { e: '🎡', t: 'A Roda da Fortuna decide tudo.', x: 'A prenda, o superpoder (com defeito), o formato e o estilo. Para quem? Isso descobrem vocês, com o Copilot. No fim: o vosso código da sorte.', a: 'Não há trocas nem devoluções.' },
   { e: '🤖', t: '16 minutos. 8 missões. 1 Copilot.', x: 'As missões estão no vosso portátil. O jogo explica tudo, passo a passo.' },
-  { e: '📞', t: 'E o cliente vai ligar.', x: 'A meio do trabalho. Atendam! Ele vai mudar uma coisa.', a: '⭐ +10 pontos se cumprirem o pedido.' },
-  { e: '🎤', t: 'No fim: palco e aplausómetro.', x: 'Pitch ao vivo, em português. Começa sempre pela persona. Vocês aplaudem. A máquina decide.', a: 'Quem fizer mais barulho, ganha. Como na consoada.' },
+  { e: '📞', t: 'E o cliente vai ligar.', x: 'A meio do trabalho. Atendam! Ele vai mudar uma coisa.', a: 'Cumpram o pedido no palco: vale um ⭐ ponto extra.' },
+  { e: '🎤', t: 'No fim: palco e votos.', x: 'Pitch ao vivo, em português. Começa sempre pela persona. Música, cronómetro, gongo. Depois de cada pitch, votam no chat do Teams: um número de 1 a 10.', a: 'Em vocês próprios não dá. Já tentámos.' },
   { e: '💻', t: 'Agora: abram o jogo no portátil.', x: 'Carreguem em «Vou jogar» e sigam o tutorial. Depois: olhos aqui.', a: 'A roda vai girar para cada um de vocês.', creators: true }
 ];
 
@@ -645,7 +703,7 @@ const MISSIONS = [
     goal: 'Agora em estilo «{estilo}». Exagera. Depois exagera mais um bocadinho.',
     steps: ['Copia o 1.º prompt.', 'Copia o 2.º prompt. Mais drama, sempre.', 'Já atendeste o cliente? Põe o pedido dele no guião.'],
     prompts: ['Reescreve o guião em estilo «{estilo}». Mantém os {dur} segundos.', 'Mais exagerado! Mais drama! Mantém o tempo.'],
-    tip: '📞 O telefone ainda não tocou? Vai tocar. Continua.' },
+    tip: '📞 Ainda não te ligaram? O cliente liga agora. Atende!' },
   { icon: '😬', title: 'Teste de mercado', cap: 'Role-play e feedback', ach: 'Sobrevivente do Teste', time: '2 min',
     goal: 'O Copilot vira a tua persona e dá-te uma nota de 0 a 10. Prepara o coração.',
     steps: ['Copia o 1.º prompt. A persona lê o guião e dá a nota.', 'Copia o 2.º prompt. O Copilot melhora o guião.', 'Põe a nota abaixo. Cola o guião final, em português.'],
@@ -687,7 +745,9 @@ const HELP = [
   ['🖼️ O Copilot não faz a imagem.', 'Tenta outra vez, com menos palavras. Se não der: «Continuar com um emoji 🎁». Também conta.'],
   ['⏰ Acabou o tempo.', 'Vai à última missão, cola o que tens e copia o cartão. Um pitch imperfeito é melhor do que nenhum.'],
   ['📋 Como entrego?', 'No fim: «📋 Copiar cartão». No chat do Teams da sessão: Ctrl+V e Enviar.'],
-  ['🎁 E a surpresa do fim?', 'Depois do palco, o jogo faz um vídeo e um carrossel com o teu jogo. Uma lembrança. Fica neste portátil. É tua.']
+  ['🗳️ Como voto?', 'Depois de cada pitch, escreve no chat do Teams só um número, de 1 a 10. Em ti não vale.'],
+  ['🎵 E a música?', 'Toca no ecrã grande quando o teu pitch começa. É a música do teu estilo. Queres ouvir antes? No fim das missões: «🎧 Ouvir a minha música».'],
+  ['🎬 E o vídeo?', 'No fim das missões, o jogo faz um vídeo e um carrossel com o teu jogo. Uma lembrança. Fica neste portátil. É tua.']
 ];
 
 /* ---------- Recap: a lembrança do jogo (vídeo + carrossel). Sem empurrar ninguém para publicar. ---------- */
@@ -787,6 +847,9 @@ const AU = (() => {
       nz(master, t + d, 1.6, { hp: 4500, g: 0.3, verb: true }); tone(master, t + d, 70, 0.4, { to: 40, g: 0.5, decay: true }); },
     applause(d = 3) { if (!ok()) return; const t = now(); nz(master, t, d, { bp: 1400, q: 0.3, g: 0.07, a: 0.3, flat: true, r: 0.8 });
       for (let i = 0; i < d * 45; i++) nz(master, t + Math.random() * (d - 0.3), 0.05, { bp: 900 + Math.random() * 2200, q: 1.5, g: 0.05 + Math.random() * 0.1 }); },
+    ding() { if (!ok()) return; const t = now(); [[1568, 0.22, 1.6], [1568 * 2.76, 0.06, 0.7], [1568 * 5.4, 0.03, 0.35]].forEach(([f, g, d]) => tone(master, t, f, d, { g, decay: true, verb: true })); },
+    wow() { if (!ok()) return; const t = now(); [1, 1.02, 0.98, 1.5, 1.47, 0.75, 1.26].forEach((k, i) => tone(master, t + i * 0.04, 190 * k, 1.5, { type: 'sawtooth', to: 270 * k, glide: 0.55, g: 0.045, a: 0.12, r: 0.7, bp: 750, q: 2.2, vib: [5.5, 4] }));
+      [0.3, 0.9, 1.5].forEach(s => tone(master, t + s, 1700 + Math.random() * 300, 0.35, { to: 2600, glide: 0.25, g: 0.03, a: 0.02, r: 0.1 })); },
     ohh() { if (!ok()) return; const t = now(); [1, 1.01, 0.99, 1.5, 1.49, 0.5].forEach(k => tone(master, t, 230 * k, 1.8, { type: 'sawtooth', to: 175 * k, glide: 1.7, g: 0.05, a: 0.25, r: 0.6, bp: 600, q: 2.5, vib: [5, 3] })); },
     trombone() { if (!ok()) return; const t = now(); [[62, 0, 0.45], [61, 0.5, 0.45], [60, 1.0, 0.45], [59, 1.5, 1.3]].forEach(([m, s, d], i) =>
       tone(master, t + s, mf(m), d, { type: 'sawtooth', g: 0.13, lp: 1100, a: 0.04, vib: i === 3 ? [6, 9] : [4, 2] })); },
@@ -958,6 +1021,7 @@ function decode(code) {
   const picks = d.slice(1).map(x => x - 1); if (picks.some((x, w) => x < 0 || x >= WHEELS[w].items.length)) return null;
   return { ag, picks };
 }
+const dec1 = v => v.toFixed(1).replace('.', ',');
 const slug = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'pitch';
 function excluded(w, i, picks) {
   return EXCL.some(([a, b]) => (a[0] === w && a[1] === i && picks[b[0]] === b[1]) || (b[0] === w && b[1] === i && picks[a[0]] === a[1]));
@@ -1157,7 +1221,7 @@ function homeRender() {
       <p class="lead">Uma prenda que não existe. Um cliente impossível. Tu, o Copilot e 16 minutos para salvar o Natal.</p>
       <div class="modes">
         <button class="mode" data-act="mode" data-arg="player"><span class="mi">💻</span><b>Vou jogar</b><small>Para os criadores. Começa aqui.</small></button>
-        <button class="mode alt" data-act="mode" data-arg="host"><span class="mi">📺</span><b>Ecrã grande</b><small>Para a anfitriã: rodas, palco e aplausómetro.</small></button>
+        <button class="mode alt" data-act="mode" data-arg="host"><span class="mi">📺</span><b>Ecrã grande</b><small>Para a anfitriã: rodas, palco e votos.</small></button>
       </div>
       <button class="btn ghost sm" data-act="soundtest">🔊 Testar o som</button>
     </div></div>`;
@@ -1195,6 +1259,7 @@ function leaveScreens() {
   closeOverlay();
   if (typeof PTIMER !== 'undefined') { clearInterval(PTIMER); PTIMER = null; }
   if (typeof rcStop === 'function') rcStop();
+  if (typeof PMUS !== 'undefined' && PMUS) { PMUS.stop(); PMUS = null; }
   if (typeof MUS !== 'undefined' && MUS) { MUS.stop(); MUS = null; }
   if (typeof HTIMER !== 'undefined') { clearInterval(HTIMER); HTIMER = null; }
   $('.ptimer')?.remove(); $('.stamp')?.remove();
@@ -1224,11 +1289,11 @@ const saveH = () => store.set('pi_host', H);
 const CARDS = {};
 for (let i = 0; i < 6; i++) { const c = store.get('pi_card_' + i); if (c) CARDS[i] = c; }
 const HW = { rot: 0 };
-let SPINNING = false, HTIMER = null, ST = { phase: 'ready' }, GSEL = null, MUS = null;
+let CLAP = null, SPINNING = false, HTIMER = null, ST = { phase: 'ready' }, GSEL = null, MUS = null;
 const SPIN_QUIPS = ['4 rodas. 4 surpresas. Zero devoluções.', 'Agora o superpoder. E o defeito. Há sempre um defeito.', 'Agora o formato. E o relógio.', 'Por fim, o estilo. Com banda sonora.'];
 
 const HSTEPS = [['setup', '⚙️ Preparar'], ['title', '🎄 Abertura'], ['intro', '📩 Regras'], ['spin', '🎰 Rodas'], ['mural', '🧩 Mural'], ['prep', '⏱️ Missões'], ['stage', '🎤 Palco'], ['gallery', '🖼️ Galeria'], ['results', '🏆 Vencedores']];
-function hostGo(s) { if (MUS) { MUS.stop(); MUS = null; } clearInterval(HTIMER); HTIMER = null; closeOverlay(); $('.ptimer')?.remove(); $('.stamp')?.remove(); if (s === 'stage') ST = { phase: 'ready' }; H.screen = s; saveH(); hostRender(); scrollTo(0, 0); }
+function hostGo(s) { if (MUS) { MUS.stop(); MUS = null; } clearInterval(HTIMER); HTIMER = null; clearTimeout(CLAP); closeOverlay(); $('.ptimer')?.remove(); $('.stamp')?.remove(); if (s === 'stage') ST = { phase: 'ready' }; H.screen = s; saveH(); hostRender(); scrollTo(0, 0); }
 ACT.hgo = s => hostGo(s);
 ACT.fs = () => toggleFS();
 
@@ -1261,7 +1326,6 @@ function hSetup() {
           <button class="btn ghost" data-act="t-ring">📞 Telefone</button>
           <button class="btn ghost" data-act="t-voice">🤖 Voz do cliente</button>
           <button class="btn ghost" data-act="t-music">🎻 Música</button>
-          <button class="btn ghost" data-act="t-mic">🎤 Aplausómetro</button>
         </div>
         <div class="meterbar" id="tmeter" hidden><i></i></div>
         <p class="muted" id="tmsg"></p>
@@ -1270,7 +1334,7 @@ function hSetup() {
         <h3>✅ Antes de começar</h3>
         <ul class="checks">
           <li>Teams: partilha este ecrã com <b>«Incluir som do computador»</b>.</li>
-          <li>Permite o microfone (aplausómetro).</li>
+          <li>Chat do Teams à vista: é lá que chegam os cartões e os votos.</li>
           <li>Portáteis: abrir o jogo → <b>«Vou jogar»</b>. O tutorial explica o resto.</li>
           <li>Portáteis: Copilot aberto, som no máximo, no chat do Teams (sem áudio da reunião).</li>
           <li>Tecla <b>Espaço</b> = botão principal · <b>1–8</b> = sons · <b>F</b> = ecrã inteiro.</li>
@@ -1284,8 +1348,10 @@ function hSetup() {
           <li><b>Missões:</b> «Têm 16 minutos. O jogo explica tudo. Atenção: o cliente vai ligar!»</li>
           <li><b>Fim das missões:</b> «Copiem o cartão para o chat do Teams.»</li>
           <li><b>Palco:</b> «${esc(nm(0))}, ao palco! Começa pela tua persona.»</li>
-          <li><b>Aplausómetro:</b> «Agora vocês decidem. Aplaudam!»</li>
-          <li><b>Fim:</b> «Obrigada! Há uma surpresa no vosso portátil. 🎁»</li>
+          <li><b>Fim das missões:</b> «Façam o vosso vídeo. Depois: olhos no palco.»</li>
+          <li><b>Palco:</b> carrega em <b>▶ Começar</b>: música + cronómetro. 🔔 = faltam 5 s. 🪘 = fim.</li>
+          <li><b>Depois de cada pitch:</b> «Votem no chat do Teams: só um número, de 1 a 10.» Regista os votos no ecrã.</li>
+          <li><b>Fim:</b> «E o prémio vai para…» Depois: «Obrigada! Feliz Natal!»</li>
         </ol>
         <div class="row mt">
           <button class="btn gold big" data-act="hgo" data-arg="title" data-key="space">🎄 Ecrã de entrada</button>
@@ -1501,118 +1567,110 @@ function hostRule(i) { const c = CALLS[CALL_MAP[i]]; return c.hostRule || c.rule
 function desafioHTML(i, compact) {
   const a = H.ag[i]; if (a.picks.some(x => x == null)) return `<div class="desafio"><div class="kicker">📋 O desafio de ${esc(nm(i))}</div><p class="muted">Ainda não rodou as rodas.</p></div>`;
   const b = brief(a.picks), c = CALLS[CALL_MAP[i]];
-  const rows = [['🎁', 'Vender', b.prenda.f], ['⚡', 'Superpoder… mas', poderTxt(b.poder)], ['📺', 'Formato', `${b.formato.f} · ${b.formato.d} segundos`], ['🎻', 'Estilo', b.estilo.f],
+  const rows = [['🎁', 'Vender', b.prenda.f], ['⚡', 'Superpoder… mas', poderTxt(b.poder)], ['📺', 'Formato', `${b.formato.f} · ${b.formato.d} segundos`], ['🎻', 'Estilo + banda sonora 🎵', b.estilo.f],
     [c.icon || '📞', 'O cliente ligou e pediu', hostRule(i)], ['🎯', 'Para quem?', 'Surpresa! O pitch começa pela persona.']];
   return `<div class="desafio ${compact ? 'compact' : ''}"><div class="kicker">📋 O desafio de ${esc(nm(i))}</div>${rows.map(([e, l, v], k) => `<div class="dl ${k === 4 ? 'call' : ''} ${k === 5 ? 'q' : ''}"><span class="de">${e}</span><div><small>${l}</small><b>${esc(v)}</b></div></div>`).join('')}</div>`;
 }
+/* v5.3: palco num só botão. ▶ Começar = música + cronómetro. 🔔 aos 5 s, 🪘 no fim, aplausos 2 s depois. Depois: votos. */
+function avgOf(i) {
+  const a = H.ag[i], V = (a && a.votes) || {}; let sum = 0, cnt = 0;
+  Object.keys(V).forEach(k => { const v = +V[k]; if (+k !== i && +k < H.n && v >= 1 && v <= 10) { sum += v; cnt++; } });
+  const avg = cnt ? sum / cnt : 0; return { avg, cnt, total: avg + (a && a.bonus ? 1 : 0) };
+}
+const stDur = i => { const a = H.ag[i]; return a.picks.some(x => x == null) ? 45 : brief(a.picks).formato.d; };
+const clockHTML = dur => `<div class="bigclock" id="bclock"><svg viewBox="0 0 120 120"><defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4DADFF"/><stop offset=".5" stop-color="#9543FF"/><stop offset="1" stop-color="#DE4BFF"/></linearGradient></defs><circle cx="60" cy="60" r="52" class="trk"/><circle cx="60" cy="60" r="52" class="prg" id="tprg"/></svg><b id="tnum">${mmss(dur)}</b></div>`;
+const pasteZone = i => `<div class="drop mt" id="hdrop">📋 <b>Falta o cartão.</b> No chat do Teams: botão direito na imagem → «Copiar imagem». Depois:
+  <div class="row center-row" style="margin-top:8px"><button class="btn gold sm" data-act="hpaste" data-arg="${i}">📋 Colar o cartão</button><label class="btn ghost sm">📁 Ficheiro<input type="file" accept="image/*" id="hfile" hidden></label></div>
+  <small class="muted">Sem cartão? Começa na mesma.</small></div>`;
+function votePanel(i) {
+  const a = H.ag[i], V = a.votes || {}, s = avgOf(i), c = CALLS[CALL_MAP[i]], last = i >= H.n - 1;
+  const rows = H.ag.slice(0, H.n).map((_, k) => k).filter(k => k !== i).map(k => { const v = V[k];
+    return `<div class="vrow ${v ? 'done' : ''}"><div class="vwho"><span class="ve">${AG_EMO[k]}</span><div><small>Voto de</small><b>${esc(nm(k))}</b></div>${v ? `<span class="vsel">${v}</span>` : ''}</div>
+      <div class="vbtns">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => `<button class="vb ${v === n ? 'on' : ''}" data-act="hvote" data-arg="${k}:${n}" aria-label="${n}">${n}</button>`).join('')}<button class="vb no" data-act="hvote" data-arg="${k}:0" title="Apagar" aria-label="Apagar">✖</button></div></div>`; }).join('');
+  return `<div class="hvote"><div class="vlist">${rows}</div>
+    <div class="vside">
+      <div class="vavg"><small>Média dos votos</small><b>${s.cnt ? dec1(s.avg) : '–'}</b><small>${s.cnt} de ${H.n - 1} votos${a.bonus ? ' · ⭐ +1' : ''}</small></div>
+      <div class="vstar"><small>${c.icon || '📞'} O cliente pediu ao telefone:</small><b>${esc(hostRule(i))}</b>
+        <button class="btn ${a.bonus ? 'gold' : 'ghost'} big" data-act="bonus">⭐ Cumpriu? +1 ponto</button></div>
+      <button class="btn green huge" data-act="nextstage" data-key="space">${last ? '🖼️ Guardar · Galeria ▶' : '✔ Guardar · Próximo pitch ▶'}</button>
+      <button class="btn ghost sm" data-act="replay">↺ Repetir este pitch</button>
+    </div></div>`;
+}
 function hStage() {
-  const i = H.sel, a = H.ag[i];
-  const list = H.ag.slice(0, H.n).map((x, k) => `<button class="agb ${k === i ? 'on' : ''}" data-act="selag" data-arg="${k}"><span>${AG_EMO[k]} ${nm(k)}</span><em>${x.score != null ? (x.score + (x.bonus ? 10 : 0)) : (CARDS[k] ? '🖼️' : '')}</em></button>`).join('');
-  const ready = !a.picks.some(x => x == null); const b = ready ? brief(a.picks) : null;
-  const dur = b ? b.formato.d : 45;
-  const sidx = ST.phase === 'ready' ? (CARDS[i] ? 1 : 0) : ST.phase === 'end' ? 3 : 2;
-  const steps = `<div class="ststeps">${['📋 Cartão', '🎁 Abrir a caixa', '🎤 Pitch', '👏 Aplausos'].map((t, k) => `<span class="${k === sidx ? 'on' : k < sidx ? 'past' : ''}">${t}</span>`).join('<i>›</i>')}</div>`;
+  const i = H.sel, a = H.ag[i]; if (!a.votes) a.votes = {};
+  const list = H.ag.slice(0, H.n).map((x, k) => { const sk = avgOf(k); return `<button class="agb ${k === i ? 'on' : ''}" data-act="selag" data-arg="${k}"><span>${k + 1}. ${AG_EMO[k]} ${esc(nm(k))}</span><em>${sk.cnt ? dec1(sk.total) : (CARDS[k] ? '🖼️' : '')}</em></button>`; }).join('');
+  const ready = !a.picks.some(x => x == null); const b = ready ? brief(a.picks) : null, dur = stDur(i), sv = avgOf(i);
+  const sidx = ST.phase === 'ready' ? 0 : ST.phase === 'pitch' ? 1 : 2;
+  const steps = `<div class="ststeps">${['📋 Apresentação', '🎤 Pitch', '🗳️ Votos'].map((t, k) => `<span class="${k === sidx ? 'on' : k < sidx ? 'past' : ''}">${t}</span>`).join('<i>›</i>')}</div>`;
+  const card = CARDS[i] ? `<img src="${CARDS[i]}" alt="Cartão de ${esc(nm(i))}">` : `<div class="fallback"><div class="em">${b ? b.prenda.e : '🎁'}</div><div class="sthead">${b ? esc(b.prenda.f) : ''}</div><div class="tag-ai">Produto imaginado com IA</div></div>`;
+  const head = `<div class="sthead"><small class="pnum">Pitch ${i + 1} de ${H.n}</small> ${AG_EMO[i]} ${esc(nm(i))}${hasReal(i) ? ` <small class="alt">${esc(CREATORS[i])}</small>` : ''}</div>`;
   let main = '';
-  if (ST.phase === 'ready') {
-    main = `${steps}<div class="banner center-b"><b>🎤 ${esc(nm(i))}, ao palco!</b><span>${CARDS[i] ? 'Cartão pronto. Agora: abrir a caixa!' : 'Cola aqui o cartão que veio pelo chat do Teams (Ctrl+V). Sem cartão? Abre a caixa na mesma.'}</span></div>
-      <div class="stgrid">${desafioHTML(i)}<div>
-      <div class="giftwrap" id="gw"><div class="gbox"></div><div class="glid"></div><div class="gq">?</div></div>
-      <div class="row center-row"><button class="btn gold huge" data-act="openbox" data-key="space">🎁 Abrir a caixa</button></div>
-      <div class="drop mt" id="hdrop">
-        ${CARDS[i] ? `✅ <b>Cartão pronto.</b> <img src="${CARDS[i]}" alt="" style="max-height:110px;margin-top:8px">` : `📋 <b>Cola aqui o cartão</b> (no Teams: copiar a imagem → aqui Ctrl+V)`}
-        <div class="row center-row" style="margin-top:8px"><label class="btn ghost sm">📁 Escolher ficheiro<input type="file" accept="image/*" id="hfile" hidden></label></div>
-      </div></div></div>`;
+  if (ST.phase === 'pitch') {
+    main = `${steps}${musPill(i)}${head}
+      <div class="stgrid pitch"><div class="cardshow">${card}</div>${clockHTML(dur)}${desafioHTML(i, true)}</div>
+      <div class="row center-row"><button class="btn ghost" data-act="pitchend">⏹ Terminar já</button></div>`;
+  } else if (ST.phase === 'vote') {
+    main = `${steps}<div class="banner center-b ok"><b>🗳️ Votem agora no chat do Teams: só um número, de 1 a 10.</b><span>Em ti não vale, ${esc(nm(i))}. 😇 Carrega no voto de cada pessoa.</span></div>${head}${votePanel(i)}`;
   } else {
-    const card = CARDS[i] ? `<img src="${CARDS[i]}" alt="Cartão de ${esc(nm(i))}">` : `<div class="fallback"><div class="em">${b ? b.prenda.e : '🎁'}</div><div class="sthead">${b ? esc(b.prenda.f) : ''}</div><div class="tag-ai">Produto imaginado com IA</div></div>`;
-    const ban = ST.phase === 'open' ? `<div class="banner center-b"><b>🎶 Prontos? ${dur} segundos. O gongo não perdoa.</b><span>🎯 Primeiro: quem é a tua persona? Depois, vende! Carrega em «Começar o pitch».</span></div>`
-      : ST.phase === 'end' ? `<div class="banner center-b ok"><b>👏 Agora vocês: aplaudam!</b><span>⭐ O pedido do cliente foi cumprido? Carrega em +10.</span></div>` : '';
-    main = `${steps}${ban}<div class="sthead">${AG_EMO[i]} ${esc(nm(i))}</div>
-      <div class="stgrid show"><div class="cardshow">${card}</div>${desafioHTML(i, true)}</div>
-      <div class="row center-row">
-        ${ST.phase === 'open' ? `<button class="btn green huge" data-act="pitchgo" data-key="space">🎤 Começar o pitch · ${dur} s</button>` : ''}
-        ${ST.phase === 'pitch' ? `<button class="btn ghost" data-act="pitchend">⏹ Terminar já</button>` : ''}
-        ${ST.phase === 'end' ? `<span class="bonus ${a.bonus ? 'on' : ''}"><button class="btn ${a.bonus ? 'gold' : 'ghost'} big" data-act="bonus">⭐ Cumpriu o pedido? +10</button></span>
-          <button class="btn gold huge" data-act="meter" ${a.score == null ? 'data-key="space"' : ''}>👏 Aplausómetro</button>
-          ${a.score != null ? `<span class="chip">👏 ${a.score}${a.bonus ? ' + ⭐10' : ''}</span>` : ''}
-          <button class="btn ${a.score != null ? 'green big' : 'ghost'}" data-act="nextstage" ${a.score != null ? 'data-key="space"' : ''}>▶ Próximo pitch</button>` : ''}
-      </div>`;
+    main = `${steps}<div class="banner center-b"><b>🎤 ${esc(nm(i))}, ao palco!</b><span>Começa pela tua persona. Tens ${dur} segundos. Música do teu estilo, cronómetro, 🔔 aos 5 segundos, 🪘 no fim.</span></div>${head}
+      <div class="stgrid show"><div class="center"><div class="cardshow">${card}</div>${CARDS[i] ? '' : pasteZone(i)}</div>${desafioHTML(i, true)}</div>
+      <div class="row center-row mt"><button class="btn green huge" data-act="pitchgo" data-key="space">▶ Começar · ${dur} s</button>
+        ${sv.cnt ? `<button class="btn ghost" data-act="hvotes">🗳️ ${dec1(sv.total)} · ver os votos</button>` : ''}</div>`;
   }
-  $('#app').innerHTML = hostChrome(`<div class="stage"><aside class="aglist"><div class="kicker">Criadores</div>${list}
+  $('#app').innerHTML = hostChrome(`<div class="stage"><aside class="aglist"><div class="kicker">Ordem do palco</div>${list}
     <button class="btn ghost sm mt" data-act="hgo" data-arg="gallery">🖼️ Galeria</button><button class="btn gold sm" data-act="hgo" data-arg="results">🏆 Vencedores</button></aside>
     <section class="stmain">${main}</section></div>`, { pad: true });
 }
-ACT.selag = k => { if (MUS) { MUS.stop(); MUS = null; } clearInterval(HTIMER); $('.ptimer')?.remove(); $('.stamp')?.remove(); H.sel = +k; saveH(); ST = { phase: 'ready' }; hStage(); };
-ACT.openbox = () => {
-  const gw = $('#gw'); if (!gw || ST.busy) return; ST.busy = true; gw.classList.add('shake'); AU.sfx.drum(1.5);
-  let k = 0; const th = setInterval(() => { AU.sfx.thump(); if (++k > 5) clearInterval(th); }, 250);
-  setTimeout(() => {
-    gw.classList.remove('shake'); gw.classList.add('open'); AU.sfx.rip(); FX.burst(innerWidth / 2, innerHeight / 2, 180, 1.2);
-    setTimeout(() => {
-      ST = { phase: 'open' }; hStage(); AU.sfx.jackpot();
-      const a = H.ag[H.sel]; if (!a.picks.some(x => x == null)) { const st = brief(a.picks).estilo.music; if (MUS) MUS.stop(); MUS = AU.music(st, { gain: 0.8 }); }
-    }, 550);
-  }, 1600);
-};
+function stageStop() { if (MUS) { MUS.stop(); MUS = null; } clearInterval(HTIMER); HTIMER = null; clearTimeout(CLAP); $('.ptimer')?.remove(); $('.stamp')?.remove(); }
+ACT.selag = k => { stageStop(); H.sel = +k; saveH(); ST = { phase: 'ready' }; hStage(); scrollTo(0, 0); };
 ACT.pitchgo = () => {
-  const a = H.ag[H.sel]; const dur = a.picks.some(x => x == null) ? 45 : brief(a.picks).formato.d;
-  ST = { phase: 'pitch' }; hStage(); if (MUS) MUS.duck(0.14, 0.8);
-  const t = document.createElement('div'); t.className = 'ptimer';
-  t.innerHTML = '<svg viewBox="0 0 120 120"><defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4DADFF"/><stop offset=".5" stop-color="#9543FF"/><stop offset="1" stop-color="#DE4BFF"/></linearGradient></defs><circle cx="60" cy="60" r="52" class="trk"/><circle cx="60" cy="60" r="52" class="prg" id="tprg"/></svg><b id="tnum"></b>';
-  document.body.appendChild(t);
-  const t0 = Date.now(); let lastS = -1;
-  clearInterval(HTIMER);
+  if (ST.phase === 'pitch') return;
+  const i = H.sel, a = H.ag[i], dur = stDur(i); stageStop();
+  ST = { phase: 'pitch', t0: Date.now(), dur };
+  if (!a.picks.some(x => x == null)) MUS = AU.music(brief(a.picks).estilo.music, { gain: musLevel() });
+  hStage();
+  let bell = false;
   HTIMER = setInterval(() => {
-    const left = dur - (Date.now() - t0) / 1000; const s = Math.ceil(left);
-    $('#tnum').textContent = Math.max(0, s); $('#tprg').style.strokeDashoffset = String(326.7 * (1 - Math.max(0, left) / dur));
-    t.classList.toggle('low', left <= 5);
-    if (s !== lastS) { lastS = s; if (s <= 5 && s > 0) AU.sfx.beep(); }
+    const left = dur - (Date.now() - ST.t0) / 1000;
+    const n = $('#tnum'); if (n) n.textContent = mmss(Math.max(0, left));
+    const pr = $('#tprg'); if (pr) pr.style.strokeDashoffset = String(326.7 * (1 - Math.max(0, left) / dur));
+    $('#bclock')?.classList.toggle('low', left <= 5);
+    if (!bell && left <= 5) { bell = true; AU.sfx.ding(); }
     if (left <= 0) ACT.pitchend();
   }, 100);
 };
 ACT.pitchend = () => {
-  clearInterval(HTIMER); HTIMER = null; $('.ptimer')?.remove(); if (MUS) { MUS.stop(0.5); MUS = null; }
-  AU.sfx.gong(); const s = document.createElement('div'); s.className = 'stamp'; s.textContent = 'TEMPO!'; document.body.appendChild(s); setTimeout(() => s.remove(), 1800);
-  ST = { phase: 'end' }; hStage();
+  if (ST.phase !== 'pitch') return;
+  clearInterval(HTIMER); HTIMER = null; if (MUS) { MUS.stop(0.5); MUS = null; }
+  AU.sfx.gong(); const st = document.createElement('div'); st.className = 'stamp'; st.textContent = 'TEMPO!'; document.body.appendChild(st); setTimeout(() => st.remove(), 1800);
+  ST = { phase: 'vote' }; hStage();
+  clearTimeout(CLAP); CLAP = setTimeout(() => { if (MODE === 'host' && H.screen === 'stage') { AU.sfx.applause(5); AU.sfx.wow(); FX.burst(innerWidth / 2, innerHeight / 2, 140); } }, 2000);
 };
+ACT.hvote = arg => {
+  const [k, n] = String(arg).split(':').map(Number), a = H.ag[H.sel]; if (!a.votes) a.votes = {};
+  if (!(k >= 0 && k < H.n) || k === H.sel || !(n >= 0 && n <= 10)) return;
+  if (n) a.votes[k] = n; else delete a.votes[k];
+  saveH(); AU.sfx.click(); hStage();
+};
+ACT.hvotes = () => { stageStop(); ST = { phase: 'vote' }; hStage(); };
 ACT.bonus = () => { const a = H.ag[H.sel]; a.bonus = !a.bonus; saveH(); if (a.bonus) { AU.sfx.coin(); FX.burst(innerWidth / 2, innerHeight * 0.7, 50, 0.6); } hStage(); };
+ACT.replay = () => { stageStop(); ST = { phase: 'ready' }; hStage(); };
 ACT.nextstage = () => { const nx = H.sel + 1; if (nx < H.n) ACT.selag(nx); else hostGo('gallery'); };
-
-/* aplausómetro */
-ACT.meter = async () => {
-  const i = H.sel; let mic = null;
-  try { mic = await AU.micOpen(); } catch (e) { mic = null; }
-  const labels = ['🦗 Grilos', '🙂 Simpático', '👏 Caloroso', '🔥 Ovação', '🎆 Lendário'];
-  overlay(`<div class="panel meterbox"><div class="kicker">👏 Aplausómetro · ${AG_EMO[i]} ${nm(i)}</div>
-    <div class="mwrap"><div class="thermo"><div class="cover" id="mcov" style="height:100%"></div><div class="pk" id="mpk" style="bottom:0"></div></div>
-    <div class="mlabels">${labels.map(l => `<span>${l}</span>`).join('')}</div></div>
-    <div class="mcount" id="mcount">${mic ? '3' : ''}</div><div class="mscore" id="msc"></div><div id="mctl" class="row center-row"></div></div>`);
-  const setLvl = (v, pk) => { $('#mcov').style.height = (100 - v) + '%'; if (pk != null) $('#mpk').style.bottom = 'calc(' + pk + '% - 3px)'; };
-  if (!mic) {
-    $('#mcount').innerHTML = '<span style="font-size:1.4rem">Microfone indisponível. Escolhe a nota:</span>';
-    $('#mctl').innerHTML = `<input type="range" min="0" max="100" value="50" id="mman" style="width:60%;accent-color:#9543FF"> <button class="btn gold" data-act="msave">✔ Guardar</button>`;
-    const r = $('#mman'); r.addEventListener('input', () => { setLvl(+r.value); $('#msc').textContent = r.value; }); setLvl(50); $('#msc').textContent = '50'; return;
-  }
-  for (const n of ['3', '2', '1']) { $('#mcount').textContent = n; AU.sfx.beep(); await new Promise(r => setTimeout(r, 800)); }
-  $('#mcount').textContent = 'APLAUDAM! 👏'; AU.sfx.ligue();
-  const vals = []; let peak = 0; const t0 = performance.now();
-  await new Promise(res => { (function f() {
-    const v = Math.max(0, Math.min(100, (mic.level() + 55) / 45 * 100)); vals.push(v); peak = Math.max(peak, v); setLvl(v, peak);
-    const left = 5 - (performance.now() - t0) / 1000; if (left > 0) { $('#mcount').textContent = 'APLAUDAM! ' + Math.ceil(left); requestAnimationFrame(f); } else res();
-  })(); });
-  vals.sort((x, y) => y - x); const top = vals.slice(0, Math.max(1, Math.floor(vals.length / 2)));
-  const score = Math.round(top.reduce((s, v) => s + v, 0) / top.length);
-  $('#mcount').textContent = ''; setLvl(score, peak);
-  let k = 0; const cu = setInterval(() => { k = Math.min(score, k + 2); $('#msc').textContent = k; AU.sfx.tick(); if (k >= score) { clearInterval(cu); AU.sfx.fanfare(); FX.burst(innerWidth / 2, innerHeight / 2, 120); } }, 25);
-  $('#mctl').innerHTML = `<button class="btn ghost" data-act="madj" data-arg="-5">−5</button><button class="btn ghost" data-act="madj" data-arg="5">+5</button><button class="btn ghost" data-act="meter">↺ Repetir</button><button class="btn gold big" data-act="msave" data-key="space">✔ Guardar</button>`;
-};
-ACT.madj = d => { const v = Math.max(0, Math.min(100, (+$('#msc').textContent || 0) + (+d))); $('#msc').textContent = v; };
-ACT.msave = () => { const a = H.ag[H.sel]; a.score = +($('#msc').textContent || 0); saveH(); closeOverlay(); AU.sfx.coin(); hStage(); };
+async function clipImage() {
+  try {
+    if (!navigator.clipboard || !navigator.clipboard.read) return null;
+    const items = await navigator.clipboard.read();
+    for (const it of items) { const ty = (it.types || []).find(t => String(t).startsWith('image/')); if (ty) return await it.getType(ty); }
+  } catch (e) { /* sem permissão: fica o Ctrl+V */ }
+  return null;
+}
+ACT.hpaste = async i => { i = +i; const bl = await clipImage(); if (bl) return setHostCard(i, bl); GSEL = i; toast('📋 Copia a imagem no Teams. Depois, aqui: Ctrl+V.'); };
 
 /* ---- galeria ---- */
 function hGallery() {
   $('#app').innerHTML = hostChrome(`<div class="center"><div class="kicker">🖼️ Galeria das prendas impossíveis</div>
     <h1 class="title md">Qual é a melhor prenda?</h1><p class="lead">Escolham a 👑 Melhor Prenda. Discutam. É Natal, mas há limites.</p>
-    <p class="muted">Cartão em falta? Clica nele e cola a imagem (Ctrl+V).</p></div>
+    <p class="muted">Cartão em falta? No Teams: botão direito na imagem → «Copiar imagem». Aqui: «📋 Colar».</p></div>
     <div class="gallery">${H.ag.slice(0, H.n).map((a, i) => `<div class="gcell ${GSEL === i ? 'sel' : ''} ${H.crown === i ? 'crowned' : ''}">
       ${H.crown === i ? '<div class="crown">👑</div>' : ''}
       ${CARDS[i] ? `<img src="${CARDS[i]}" alt="Cartão ${esc(nm(i))}" data-act="zoom" data-arg="${i}">` : `<div class="ph" data-act="gsel" data-arg="${i}"><span>🎁</span>Clica e cola o cartão</div>`}
@@ -1621,39 +1679,68 @@ function hGallery() {
     </div>`).join('')}</div>
     <div class="center mt"><button class="btn gold huge" data-act="hgo" data-arg="results" data-key="space">🏆 Vencedores</button></div>`, { pad: true });
 }
-ACT.gsel = i => { GSEL = +i; hGallery(); toast('📋 Agora cola a imagem (Ctrl+V).'); };
+ACT.gsel = async i => { const bl = await clipImage(); if (bl) { GSEL = null; return setHostCard(+i, bl); } GSEL = +i; hGallery(); toast('📋 Copia a imagem no Teams. Depois, aqui: Ctrl+V.'); };
 ACT.zoom = i => overlay(`<div class="lightbox center"><img src="${CARDS[+i]}" alt=""><div class="mt"><button class="btn ghost" data-act="closeov" data-key="space">✖ Fechar</button></div></div>`);
 ACT.crown = i => { H.crown = H.crown === +i ? null : +i; saveH(); if (H.crown != null) { AU.sfx.fanfare(); FX.burst(innerWidth / 2, innerHeight / 3, 120); } hGallery(); };
 
+/* ---- banda sonora no palco: toca com ▶ Começar, por baixo da voz, com volume ---- */
+let MUSM = 1;
+const hasReal = i => !!(H.names && String(H.names[i] || '').trim());
+const musLevel = () => Math.min(0.9, 0.32 * MUSM);
+function musPill(i) {
+  const a = H.ag[i]; if (!a || a.picks.some(x => x == null)) return '';
+  const b = brief(a.picks);
+  return `<div class="muspill" id="muspill">🎵 <span>${MUS ? 'A tocar' : 'Em pausa'}: <b>${esc(b.estilo.f)}</b> · ${Math.round(MUSM * 100)}%</span>
+    <button class="btn ghost sm" data-act="musdn" title="Música mais baixa">🔉</button><button class="btn ghost sm" data-act="musup" title="Música mais alta">🔊</button>
+    <button class="btn ghost sm" data-act="mustog">${MUS ? '⏸ Pausa' : '▶ Tocar'}</button></div>`;
+}
+function musRefresh() { const el = $('#muspill'); if (el) el.outerHTML = musPill(H.sel); }
+ACT.musup = () => { MUSM = Math.min(2.5, MUSM + 0.25); if (MUS) MUS.duck(musLevel(), 0.1); musRefresh(); };
+ACT.musdn = () => { MUSM = Math.max(0.25, MUSM - 0.25); if (MUS) MUS.duck(musLevel(), 0.1); musRefresh(); };
+ACT.mustog = () => {
+  if (MUS) { MUS.stop(0.3); MUS = null; }
+  else { const a = H.ag[H.sel]; if (a.picks.some(x => x == null)) return; MUS = AU.music(brief(a.picks).estilo.music, { gain: musLevel() }); }
+  musRefresh();
+};
+function standings() {
+  const rows = H.ag.slice(0, H.n).map((a, i) => { const sv = avgOf(i); return { i, avg: sv.avg, cnt: sv.cnt, total: sv.total, bonus: !!a.bonus }; }).sort((x, y) => x.total - y.total);
+  const top = rows[rows.length - 1];
+  const win = top ? rows.filter(x => Math.abs(x.total - top.total) < 1e-9).map(x => x.i) : [];
+  return { rows, win, any: rows.some(r => r.cnt) };
+}
+
 /* ---- vencedores ---- */
 function hResults() {
-  const rows = H.ag.slice(0, H.n).map((a, i) => ({ i, total: (a.score || 0) + (a.bonus ? 10 : 0) }));
+  const S = standings(), shown = S.rows.slice().sort((x, y) => x.i - y.i);
   $('#app').innerHTML = hostChrome(`<div class="center"><div class="kicker">🏆 Pitch Impossível do Ano</div>
     <h1 class="title md">E o prémio vai para…</h1>
-    <p class="lead">Aplausómetro + ⭐ 10 pontos por cumprir o pedido do cliente.</p></div>
-    <div class="results">${rows.map(r => `<div class="rcol"><div class="rbar" id="rb${r.i}" style="--h:${Math.max(4, r.total / 110 * 100)}%"><b>${r.total}</b></div><div class="rname"><span>${AG_EMO[r.i]}</span>${nm(r.i)}</div></div>`).join('')}</div>
+    <p class="lead">Quem decide são vocês: a média dos votos, de 1 a 10. ⭐ +1 ponto a quem cumpriu o pedido do cliente. Empate? Ganham os dois.</p>
+    ${S.any ? '' : '<p class="muted">Ainda não há votos. Regista-os no palco, depois de cada pitch. <button class="linkish" data-act="hgo" data-arg="stage">🎤 Ir ao palco</button></p>'}</div>
+    <div class="results">${shown.map(r => `<div class="rcol"><div class="rbar" id="rb${r.i}" style="--h:${Math.max(4, r.total / 11 * 100)}%"><b>${r.cnt || r.bonus ? dec1(r.total) : '–'}</b></div><div class="rname"><span>${AG_EMO[r.i]}</span>${nm(r.i)}<small>🗳️ ${r.cnt} votos${r.bonus ? ' · ⭐' : ''}</small></div></div>`).join('')}</div>
     <div class="center mt"><button class="btn gold huge" data-act="reveal" data-key="space">🥁 Revelar</button></div>`, { pad: true });
 }
 ACT.reveal = () => {
-  const rows = H.ag.slice(0, H.n).map((a, i) => ({ i, total: (a.score || 0) + (a.bonus ? 10 : 0) })).sort((x, y) => x.total - y.total);
+  const S = standings();
   const btn = $('[data-act="reveal"]'); if (btn) btn.disabled = true;
   AU.sfx.drum(2.4);
   setTimeout(() => {
-    rows.forEach((r, k) => setTimeout(() => {
+    S.rows.forEach((r, k) => setTimeout(() => {
       const el = $('#rb' + r.i); el.classList.add('show'); AU.sfx.coin();
-      if (k === rows.length - 1) setTimeout(() => winner(rows.filter(x => x.total === r.total).map(x => x.i)), 1000);
+      if (k === S.rows.length - 1) setTimeout(() => winner(S.win, S), 1000);
     }, k * 900));
   }, 2500);
 };
-function winner(ids) {
+function winner(ids, S) {
   ids.forEach(i => $('#rb' + i)?.classList.add('win'));
-  AU.sfx.fanfare(); setTimeout(() => AU.sfx.applause(4), 600); FX.rain(300);
+  AU.sfx.fanfare(); setTimeout(() => { AU.sfx.applause(4); AU.sfx.wow(); }, 600); FX.rain(300);
   const crown = H.crown != null ? `<p class="big">👑 Melhor Prenda: ${AG_EMO[H.crown]} ${nm(H.crown)}</p>` : '';
+  const w = S ? S.rows.find(r => r.i === ids[0]) : null;
   setTimeout(() => overlay(`<div class="panel winbox"><div class="kicker">🏆 Pitch Impossível do Ano</div>
     <h1 class="title xl">${ids.map(i => AG_EMO[i] + ' ' + nm(i)).join(' & ')}</h1>
+    ${w && (w.cnt || w.bonus) ? `<p class="big">🗳️ ${dec1(w.total)} pontos. Quem votou foram vocês.</p>` : ''}
     ${CARDS[ids[0]] ? `<img src="${CARDS[ids[0]]}" alt="">` : ''}
     ${crown}
-    <p class="big" style="margin-top:2vh">Obrigada! 🎄 Há uma surpresa à vossa espera no portátil. 🎁</p>
+    <p class="big" style="margin-top:2vh">Obrigada! 🎄 Feliz Natal e bom pequeno-almoço!</p>
     <button class="btn ghost" data-act="closeov">✖ Fechar</button></div>`), 1600);
 }
 
@@ -1661,10 +1748,11 @@ function winner(ids) {
 const newP = () => ({ screen: 'welcome', tut: 0, xp: 0, ach: [] });
 let P = store.get('pi_player');
 if (!P || !P.screen || P.screen === 'code') P = newP();
+if (P.screen === 'vote') P.screen = 'final';
 if (P.callState === 'ringing') P.callState = 'pending';
 let PIMG = store.get('pi_img');
 const saveP = () => store.set('pi_player', P);
-let PTIMER = null, RINGSTOP = null, CALLAUDIO = null, BRIEF_BLOB = null, BRIEF_URL = null, CARD_BLOB = null, CARD_URL = null, TITLEBLINK = null, LUCKSPIN = false;
+let PTIMER = null, RINGSTOP = null, CALLAUDIO = null, BRIEF_BLOB = null, BRIEF_URL = null, CARD_BLOB = null, CARD_URL = null, TITLEBLINK = null, LUCKSPIN = false, PMUS = null;
 const PW = { rot: 0 };
 const gearBtn = homeBtn;
 
@@ -1690,7 +1778,7 @@ function achieve(name, icon = '🏆') { P.ach = P.ach || []; if (P.ach.includes(
 
 function playerRender() {
   clearInterval(PTIMER); PTIMER = null;
-  ({ welcome: pWelcome, agency: pAgency, wait: pWait, luck: pLuck, confirm: pConfirm, brief: pBrief, missions: pMissions, final: pFinal, recap: pRecap }[P.screen] || pWelcome)();
+  ({ welcome: pWelcome, agency: pAgency, wait: pWait, luck: pLuck, confirm: pConfirm, brief: pBrief, missions: pMissions, final: pFinal, palco: pPalco, recap: pRecap }[P.screen] || pWelcome)();
   if (P.start) { PTIMER = setInterval(pTick, 1000); pTick(); }
 }
 
@@ -1931,7 +2019,8 @@ function pTick() {
   const t = $('#ptime'); if (t) { t.textContent = left > 0 ? mmss(left) : '00:00'; t.classList.toggle('low', left <= 60); }
   if (left <= 0 && !P.timeup) { P.timeup = true; saveP(); AU.sfx.gong(); toast('⏰ Tempo! Vai à última missão e entrega o que tens.'); }
   const callAt = (CALL_BASE + P.ag * CALL_GAP);
-  if (P.callState === 'pending' && el >= callAt && !RINGSTOP) startRing();
+  const late = (P.screen === 'missions' && (P.m | 0) >= 5) || P.screen === 'final';
+  if (P.callState === 'pending' && (el >= callAt || late) && !RINGSTOP) startRing();
 }
 ACT.pbriefv = () => { const u = BRIEF_URL || drawBrief().toDataURL('image/png'); BRIEF_URL = u; overlay(`<div class="center"><img class="briefimg" src="${u}" alt="Briefing"><div class="row center-row mt"><button class="btn gold" data-act="cpbrief">📋 Copiar briefing</button><button class="btn ghost" data-act="dlbrief">⬇ Descarregar imagem</button><button class="btn green" data-act="closeov">✔ Fechar</button></div></div>`); };
 ACT.phelp = () => overlay(`<div class="panel helpbox"><h2 class="h2">❓ Ajuda rápida</h2>${HELP.map(([q, a]) => `<div class="qa"><b>${esc(q)}</b><p>${esc(a)}</p></div>`).join('')}<div class="row" style="justify-content:flex-end"><button class="btn gold" data-act="closeov" data-key="space">👍 Percebi</button></div></div>`);
@@ -2035,7 +2124,7 @@ function showRequest() {
   if (CALLAUDIO) { CALLAUDIO.pause(); CALLAUDIO = null; }
   const cd = callData();
   overlay(`<div class="panel newreq"><div class="kicker">📞 Novo pedido do cliente</div><h2 class="h2">${cd.icon} ${esc(cd.rule)}</h2>
-    <div class="howto"><div class="kicker">👉 O que fazer</div><ol class="steps"><li>Copia o prompt abaixo para o Copilot.</li><li>Põe o resultado no teu guião.</li><li>No palco, cumpre o pedido: ganhas <b>⭐ +10</b>.</li></ol></div>
+    <div class="howto"><div class="kicker">👉 O que fazer</div><ol class="steps"><li>Copia o prompt abaixo para o Copilot.</li><li>Põe o resultado no teu guião.</li><li>No palco, cumpre o pedido: vale um <b>⭐ ponto extra</b>.</li></ol></div>
     ${cd.prompts.map((p, j) => `<div class="prompt"><div class="ptxt">${esc(fill(p))}</div><button class="btn gold sm" data-act="pccopy" data-arg="${j}">📋 Copiar prompt</button></div>`).join('')}
     <div class="cap">${cpi()} O que o Copilot faz aqui: <b>${esc(cd.cap)}</b></div>
     <div class="row mt" style="justify-content:flex-end"><button class="btn green big" data-act="preqok">👍 Vou usar isto no pitch!</button></div></div>`);
@@ -2095,30 +2184,59 @@ function pFinal() {
     <h1 class="title lg">Bom trabalho, ${esc(pname())}!</h1>
     <img class="finalimg mt" id="cardprev" alt="Cartão da campanha" src="">
     <div class="panel mt left">
-      <div class="kicker">👉 O que fazer agora</div>
+      <div class="kicker">👉 Agora, 3 passos. Depois, o portátil descansa.</div>
       <ol class="steps">
-        <li>Carrega em <b>«📋 Copiar cartão»</b>.</li>
-        <li>Vai ao chat do Teams da sessão. Cola (Ctrl+V) e envia.</li>
-        <li>Ensaia com o <b>teleponto</b>. Quando te chamarem: palco! Começa por dizer quem é a tua persona.</li>
+        <li><b>«📋 Copiar cartão»</b> e cola no chat do Teams (Ctrl+V). É o teu cartão no ecrã grande.</li>
+        <li><b>«🎬 O meu vídeo»</b>: uma lembrança do teu jogo. Demora ${Math.round(RTOTAL)} segundos.</li>
+        <li><b>«🎤 Hora do palco»</b>: como vai ser o teu pitch. E como se vota.</li>
       </ol>
       <div class="row"><button class="btn gold big" data-act="cpcard">📋 Copiar cartão</button><button class="btn ghost" data-act="dlcard">⬇ Descarregar cartão</button>
         <button class="btn ghost" data-act="dlbrief">⬇ Briefing</button><button class="btn ghost" data-act="dltxt">⬇ Textos (PT + tradução)</button></div>
       <p class="muted">A tradução fica contigo e com o cliente internacional. Não aparece no ecrã grande.</p>
-      <p class="aside">Respira. Sorri. Vende um bacalhau de estimação como se fosse um Ferrari.</p>
     </div>
-    <div class="row center-row mt"><button class="btn green big" data-act="tele">🎤 Modo teleponto</button><button class="btn ghost" data-act="pgo" data-arg="7">✏️ Voltar às missões</button></div>
     <div class="panel mt left recapcta">
-      <div class="kicker">🎁 Depois do palco: uma surpresa</div>
+      <div class="kicker">🎁 Passo 2 · uma lembrança</div>
       <h2 class="h2">O teu jogo, em vídeo</h2>
-      <p class="lead">Um vídeo de ${Math.round(RTOTAL)} segundos com a tua campanha e a música do teu estilo. E um carrossel com as tuas imagens. Uma lembrança do Pitch Impossível.</p>
+      <p class="lead">Um vídeo de ${Math.round(RTOTAL)} segundos com a tua campanha e a música do teu estilo. E um carrossel com as tuas imagens. Uma lembrança do Pitch Impossível. Fica neste portátil.</p>
       <p class="aside">Finalmente, um conteúdo que se edita sozinho.</p>
-      <button class="btn gold big" data-act="precap">🎬 Ver o meu vídeo</button>
+      <button class="btn gold big" data-act="precap">🎬 O meu vídeo</button>
     </div>
+    <div class="row center-row mt"><button class="btn green huge" data-act="ppalco">🎤 Hora do palco ▶</button><button class="btn ghost" data-act="pgo" data-arg="7">✏️ Voltar às missões</button></div>
   </div>${gearBtn}`;
   CARD_BLOB = null;
   drawCard().then(cv => { CARD_URL = cv.toDataURL('image/png'); const im = $('#cardprev'); if (im) im.src = CARD_URL; cv.toBlob(bl => { CARD_BLOB = bl; }); });
   if (!P.finalFX) { P.finalFX = true; saveP(); AU.sfx.fanfare(); FX.rain(200); achieve('Campanha Entregue', '🏁'); }
 }
+/* ---- hora do palco (v5.3): o portátil acaba aqui. O resto é ao vivo. ---- */
+function pPalco() {
+  const b = brief(P.picks), n = P.ag + 1;
+  $('#app').innerHTML = hudHTML() + `<div class="pwrap center">
+    <div class="kicker">🎤 Hora do palco</div>
+    <h1 class="title lg">És o pitch n.º ${n}.</h1>
+    <p class="lead">${AG_EMO[P.ag]} ${esc(pname())} · ${esc(b.formato.f)} · <b>${b.formato.d} segundos</b></p>
+    <div class="panel left mt"><div class="kicker">👉 Como vai ser</div><ol class="steps">
+      <li>Os pitches são por ordem: 1, 2, 3… Olhos no palco. O portátil já fez o trabalho dele.</li>
+      <li>Na tua vez: leva o portátil, abre o <b>🎤 teleponto</b> e vai ao palco.</li>
+      <li>Começa pela tua persona: «Isto é para…». A música do teu estilo toca sozinha.</li>
+      <li>O cronómetro está no ecrã grande. 🔔 Sininho = faltam 5 segundos. 🪘 Gongo = acabou.</li>
+      <li>Depois de cada pitch, vota no chat do Teams: <b>só um número, de 1 a 10</b>. Em ti não vale. 😇</li>
+    </ol></div>
+    <div class="row center-row mt"><button class="btn green big" data-act="tele">🎤 Modo teleponto</button><button class="btn ghost" data-act="plisten">🎧 Ouvir a minha música · 10 s</button></div>
+    <p class="aside">Nervos? Normal. O júri também comeu rabanadas.</p>
+    <div class="row center-row mt"><button class="btn ghost" data-act="pfinalback">◀ Voltar ao cartão</button><button class="btn ghost" data-act="precap">🎬 O meu vídeo</button></div>
+  </div>${gearBtn}`;
+}
+ACT.ppalco = () => {
+  if (typeof rcStop === 'function') rcStop();
+  P.screen = 'palco'; saveP(); AU.sfx.bells(); playerRender(); scrollTo(0, 0);
+  if (!P.palcoSeen) { P.palcoSeen = true; saveP(); achieve('Pronto para o Palco', '🎤'); }
+};
+ACT.pfinalback = () => { P.screen = 'final'; saveP(); playerRender(); scrollTo(0, 0); };
+ACT.plisten = () => {
+  if (!P.picks || P.picks.some(x => x == null)) return;
+  const b = brief(P.picks); if (PMUS) PMUS.stop(); PMUS = AU.music(b.estilo.music, { gain: 0.8, limit: 10 });
+  toast(`🎵 ${b.estilo.f}. No palco, toca sozinha no ecrã grande.`);
+};
 ACT.cpcard = async () => {
   const blob = CARD_BLOB || drawCard().then(cv => new Promise(r => cv.toBlob(r))).then(bl => (CARD_BLOB = bl));
   if (await copyImage(blob)) { AU.sfx.jackpot(); toast('📋 Copiado! Agora: chat do Teams → Ctrl+V → Enviar.'); }
@@ -2355,7 +2473,7 @@ function recapData() {
   const caps = MISSIONS.map((m, i) => ({ i, c: i === 7 ? `${m.cap} (${I.lang === 'es' ? 'espanhol' : 'inglês'})` : m.cap })).filter(o => (P.done || []).includes(o.i)).map(o => o.c);
   if (P.callState === 'answered' && cd.cap) caps.push(`${cd.cap} (pedido do cliente)`);
   if (!caps.length) MISSIONS.forEach(m => caps.push(m.cap));
-  return { picks: P.picks, b, I, cd, answered: P.callState === 'answered', name: pname(), emo: AG_EMO[P.ag] || '🎄', lvl: level(P.xp || 0).name, xp: P.xp || 0, ach: (P.ach || []).length, score: String(P.rscore || '').trim(), caps };
+  return { picks: P.picks, b, I, cd, answered: P.callState === 'answered', name: pname(), emo: AG_EMO[P.ag] || '🎄', lvl: level(P.xp || 0).name, xp: P.xp || 0, ach: (P.ach || []).length, score: '', caps };
 }
 async function rcPrep() {
   RC.D = recapData();
@@ -2411,13 +2529,12 @@ function pRecap() {
         <div class="panel">
           <div class="kicker">👉 Como fazer</div>
           <ol class="steps">
-            <li>Confirma o teu nome. Opcional: os pontos do aplausómetro.</li>
+            <li>Confirma o teu nome (ou o teu @).</li>
             <li>Carrega em <b>⏺ Gravar o vídeo</b>. Demora ${Math.round(RTOTAL)} segundos. Não mudes de janela.</li>
             <li>Descarrega o vídeo e o carrossel. Ficam neste portátil. Para os levares contigo, envia-os para ti (Teams ou e-mail).</li>
           </ol>
           <div class="grid2 tight">
             <label class="fld"><span>✍️ Nome ou @</span><input type="text" maxlength="28" data-nick="1" value="${esc(P.nick || '')}" placeholder="${esc(CREATORS[P.ag] || '')}"></label>
-            <label class="fld"><span>👏 Aplausómetro</span><input type="text" inputmode="numeric" maxlength="3" data-rscore="1" value="${esc(P.rscore || '')}" placeholder="Ex.: 87"></label>
           </div>
           <div id="rcctl"></div>
         </div>
@@ -2428,7 +2545,7 @@ function pRecap() {
         </div>
       </div>
     </div>
-    <div class="row mt"><button class="btn ghost" data-act="rcback">◀ Voltar ao cartão</button></div>
+    <div class="row mt"><button class="btn ghost" data-act="rcback">◀ Voltar ao cartão</button><button class="btn green big" data-act="ppalco">🎤 Hora do palco ▶</button></div>
   </div>${gearBtn}`;
   rcControls();
   rcPrep().then(() => { rcPoster(); rcThumbs(); });
